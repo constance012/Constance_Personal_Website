@@ -1,0 +1,37 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="bar">
+    <p>© {year} Constance Anderson</p>
+    <ul>
+      <li><a href="https://constance012.itch.io/">itch.io</a></li>
+      <li><a href="https://github.com/constance012">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: var(--pixel) solid var(--color-surface);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    max-width: calc(var(--page-width) + 2 * var(--page-padding));
+    margin-inline: auto;
+    padding: 1rem var(--page-padding);
+  }
+
+  ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

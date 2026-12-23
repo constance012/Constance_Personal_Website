@@ -1,0 +1,45 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  heading: string;
+  details: string;
+}
+
+const { image, alt, heading, details } = Astro.props;
+---
+
+<li class="pixel-corners">
+  <Image class="pixel-art" src={image} alt={alt} width={640} />
+  <div>
+    <h2>{heading}</h2>
+    <p>{details}</p>
+    <slot />
+  </div>
+</li>
+
+<style>
+  li {
+    background: var(--color-surface);
+  }
+
+  li :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+</style>

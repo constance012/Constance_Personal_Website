@@ -1,6 +1,6 @@
 {
   "name": "constance-personal-website",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "astro": "^7.5.3"
   }
 }

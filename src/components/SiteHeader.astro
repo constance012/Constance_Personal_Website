@@ -1,0 +1,99 @@
+---
+const links = [
+  { href: '/games/', label: 'Games' },
+  { href: '/gpus/', label: 'GPUs' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const { pathname } = Astro.url;
+const isCurrent = (href: string) => pathname.startsWith(href);
+---
+
+<header>
+  <div class="bar">
+    <a class="names" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+      <span class="first">Constance Anderson</span>{' '}
+      <span class="second">Lam Van Quoc</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-background);
+    border-bottom: var(--pixel) solid var(--color-surface);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    max-width: calc(var(--page-width) + 2 * var(--page-padding));
+    margin-inline: auto;
+    padding: 0.5rem var(--page-padding);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+  }
+
+  .first {
+    color: var(--color-heading);
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  .second {
+    color: var(--color-text);
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.75rem, 3vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    padding-block: 0.5rem;
+    color: var(--color-text);
+    border-bottom: var(--pixel) solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--color-heading);
+  }
+
+  nav a[aria-current] {
+    color: var(--color-heading);
+    border-bottom-color: var(--color-accent);
+  }
+</style>
