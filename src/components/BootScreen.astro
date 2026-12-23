@@ -1,0 +1,113 @@
+---
+// A 2-second, game-style loading screen. It plays once per visit, any click or key skips it,
+// and it never plays for visitors whose device asks for less motion.
+const log = [
+  { text: '[Log] Initializing engine' },
+  { text: '[Log] Loading scene "Home"' },
+  { text: '[Log] Compiling 128 shader variants' },
+  { text: '[Warning] Coffee is not set to an instance of an object', warning: true },
+  { text: '[Log] Ready. Press any key to skip' },
+];
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      if (sessionStorage.getItem('booted')) return;
+      sessionStorage.setItem('booted', 'yes');
+    } catch {
+      return; // Without storage it would play on every page load.
+    }
+    root.classList.add('booting');
+    const finish = () => {
+      root.classList.remove('booting');
+      removeEventListener('click', finish);
+      removeEventListener('keydown', finish);
+    };
+    addEventListener('click', finish);
+    addEventListener('keydown', finish);
+    setTimeout(finish, 2000);
+  })();
+</script>
+
+<div class="boot" aria-hidden="true">
+  <div class="console">
+    <div class="track"><div class="progress"></div></div>
+    <ol>
+      {
+        log.map(({ text, warning }, index) => (
+          <li class:list={{ warning }} style={`--index: ${index}`}>
+            {text}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<style>
+  .boot {
+    display: none;
+  }
+
+  :global(.booting) {
+    overflow: hidden;
+  }
+
+  :global(.booting) .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    padding: var(--page-padding);
+    background: var(--color-background);
+  }
+
+  .console {
+    width: min(100%, 34rem);
+    font-family: var(--font-console);
+  }
+
+  .track {
+    height: calc(3 * var(--pixel));
+    padding: var(--pixel);
+    background: var(--color-surface);
+  }
+
+  .progress {
+    height: 100%;
+    background: var(--color-link);
+    transform-origin: left;
+    animation: fill 1.85s steps(24, end) both;
+  }
+
+  ol {
+    min-height: 9rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    animation: appear 1ms calc(var(--index) * 0.38s + 0.1s) both;
+  }
+
+  .warning {
+    color: #e0b060;
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      visibility: hidden;
+    }
+  }
+</style>

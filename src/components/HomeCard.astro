@@ -1,0 +1,102 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  href: string;
+  heading: string;
+  /** A command and its answer, shown in the picture area when there is no thumbnail. */
+  prompt?: string;
+  reply?: string;
+  thumbnail?: ImageMetadata;
+}
+
+const { href, heading, prompt, reply, thumbnail } = Astro.props;
+---
+
+<a class="card pixel-corners" href={href}>
+  <div class="picture" aria-hidden="true">
+    {
+      thumbnail ? (
+        <Image class="pixel-art" src={thumbnail} alt="" width={640} loading="eager" />
+      ) : (
+        <div class="terminal">
+          <span class="prompt">{prompt}</span>
+          <span>{reply}</span>
+        </div>
+      )
+    }
+  </div>
+  <h2>{heading}</h2>
+  <p><slot /></p>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1;
+    padding: 0.75rem 0.75rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .picture {
+    position: relative;
+    flex: 1;
+    min-height: 6rem;
+    margin-bottom: 0.875rem;
+    overflow: hidden;
+    background: var(--color-background);
+  }
+
+  .picture :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .terminal {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    font-family: var(--font-console);
+    line-height: 1.4;
+  }
+
+  .prompt {
+    color: var(--color-heading);
+  }
+
+  .prompt::before {
+    content: '> ';
+    color: var(--color-link);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    line-height: 1.45;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    background: var(--color-accent);
+  }
+
+  .card:hover p,
+  .card:focus-visible p {
+    color: var(--color-heading);
+  }
+
+  /* The cut corners would hide an outline drawn outside the card. */
+  .card:focus-visible {
+    outline-offset: -8px;
+  }
+</style>

@@ -1,10 +1,76 @@
 ---
+import { getCollection } from 'astro:content';
+import BootScreen from '../components/BootScreen.astro';
+import HomeCard from '../components/HomeCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const games = await getCollection('games');
+const gpus = await getCollection('gpus');
+const featuredGame = games.find((game) => game.data.featured) ?? games[0];
 ---
 
-<BaseLayout title="Personal website">
-  <main>
-    <h1>Personal website</h1>
-    <p>Coming soon.</p>
-  </main>
+<BaseLayout description="Games and GPU collection of Constance Anderson (Lam Van Quoc), a game developer from Vietnam.">
+  <BootScreen slot="before-page" />
+
+  <div class="home">
+    <div class="intro">
+      <h1>Constance Anderson <span>Lam Van Quoc</span></h1>
+      <p class="role">Game developer from Vietnam</p>
+    </div>
+
+    <div class="cards">
+      <HomeCard href="/games/" heading="Games" thumbnail={featuredGame?.data.cover}>
+        Jam entries and longer projects. See what I made and play it.
+      </HomeCard>
+      <HomeCard href="/gpus/" heading="GPU collection" thumbnail={gpus[0]?.data.photos[0]}>
+        Graphics cards I collect, and the story behind each one.
+      </HomeCard>
+      <HomeCard href="/about/" heading="About me" prompt="whoami" reply="game dev, pixel artist, GPU collector">
+        How a self-taught developer ended up making games.
+      </HomeCard>
+      <HomeCard href="/contact/" heading="Contact" prompt="ping constance" reply="online">
+        Got a project, a jam or a rare card? Say hello.
+      </HomeCard>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vh, 4.5rem);
+    align-content: center;
+    min-height: 70svh;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--color-text);
+    font-size: 0.6em;
+    font-weight: 400;
+  }
+
+  .role {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 70rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 24rem));
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
