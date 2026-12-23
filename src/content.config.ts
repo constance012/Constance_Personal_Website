@@ -26,6 +26,8 @@ const games = defineCollection({
       /** A YouTube link plays on the page. Any other link opens in its own page. */
       trailer: z.url().optional(),
       playUrl: z.union([z.url(), z.array(z.url()).min(1)]).optional(),
+      /** The game's submission page on the jam's site. */
+      jamUrl: z.url().optional(),
       codeUrl: z.url().optional(),
       /** Position among the featured games, which come first. 1 also appears on the home page. */
       featured: z.number().int().positive().optional(),

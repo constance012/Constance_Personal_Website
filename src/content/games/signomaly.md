@@ -19,6 +19,7 @@ screenshots:
   - image: ../../assets/games/signomaly/screenshot-4.jpg
     alt: A long corridor with a row of lamps
 playUrl: https://constance012.itch.io/signomaly
+jamUrl: https://ldjam.com/events/ludum-dare/59/signomaly
 codeUrl: https://github.com/constance012/LD59_Signomaly
 ---
 

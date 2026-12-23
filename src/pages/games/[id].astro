@@ -51,6 +51,7 @@ const isPortrait = data.screenshots[0].image.height > data.screenshots[0].image.
           ))
         }
         {data.trailer && <Trailer url={data.trailer} title={data.title} poster={data.screenshots[0].image} />}
+        {data.jamUrl && <a href={data.jamUrl}>See the jam submission</a>}
         {data.codeUrl && <a href={data.codeUrl}>See the code on GitHub</a>}
       </div>
       <dl>

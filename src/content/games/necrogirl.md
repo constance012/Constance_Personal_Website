@@ -19,6 +19,7 @@ screenshots:
   - image: ../../assets/games/necrogirl/screenshot-4.png
     alt: Asari exploring near a pond, with coins and potions on the ground
 playUrl: https://constance012.itch.io/necrogirl
+jamUrl: https://ldjam.com/events/ludum-dare/55/necrogirl
 codeUrl: https://github.com/constance012/LD55_Necrogirl
 ---
 

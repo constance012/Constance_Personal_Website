@@ -17,6 +17,7 @@ screenshots:
   - image: ../../assets/games/looping-doors/screenshot-3.jpg
     alt: A bright white room with a button on a pillar and colored doors
 playUrl: https://fuoken.itch.io/looping-doors
+jamUrl: https://itch.io/jam/gmtk-2025/rate/3780267
 ---
 
 Each door leads to a new place with its own traps, puzzles and creatures. Keep going until you find the one that leads outside.

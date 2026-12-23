@@ -19,6 +19,7 @@ screenshots:
   - image: ../../assets/games/laboratory-of-doom/screenshot-4.png
     alt: The flashlight pointed at monsters in the next room
 playUrl: https://constance012.itch.io/laboratory-of-doom
+jamUrl: https://ldjam.com/events/ludum-dare/54/laboratory-of-doom
 codeUrl: https://github.com/constance012/LD54_Laboratory_Of_Doom
 featured: 5
 ---
