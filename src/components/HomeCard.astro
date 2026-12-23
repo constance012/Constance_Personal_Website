@@ -18,7 +18,7 @@ const { href, heading, prompt, reply, thumbnail } = Astro.props;
   <div class="picture" aria-hidden="true">
     {
       thumbnail ? (
-        <Image class="pixel-art" src={thumbnail} alt="" width={640} loading="eager" />
+        <Image src={thumbnail} alt="" width={640} loading="eager" />
       ) : (
         <div class="terminal">
           <span class="prompt">{prompt}</span>
