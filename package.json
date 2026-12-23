@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "astro": "^7.5.3"
   }
 }
