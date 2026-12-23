@@ -3,6 +3,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** The sections of the games page, in the order they appear. */
+export const gameSections = ['Uplive', 'Personal'] as const;
+
 const games = defineCollection({
   loader: glob({ base: './src/content/games', pattern: '**/*.md' }),
   schema: ({ image }) =>
@@ -12,14 +15,22 @@ const games = defineCollection({
       year: z.number().int(),
       engine: z.string(),
       role: z.string(),
-      teamSize: z.number().int().positive(),
+      /** A number, or text such as "About 15". */
+      teamSize: z.union([z.number().int().positive(), z.string()]),
       platforms: z.string(),
-      event: z.string().optional(),
+      /** The game jam or the employer it was made for. */
+      madeFor: z.string().optional(),
+      section: z.enum(gameSections),
       cover: image(),
+      screenshots: z.array(z.strictObject({ image: image(), alt: z.string() })).min(1),
+      /** A YouTube link plays on the page. Any other link opens in its own page. */
       trailer: z.url().optional(),
-      playUrl: z.url().optional(),
+      playUrl: z.union([z.url(), z.array(z.url()).min(1)]).optional(),
+      /** The game's submission page on the jam's site. */
+      jamUrl: z.url().optional(),
       codeUrl: z.url().optional(),
-      featured: z.boolean().default(false),
+      /** Position among the featured games, which come first. 1 also appears on the home page. */
+      featured: z.number().int().positive().optional(),
     }),
 });
 

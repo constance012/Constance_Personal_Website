@@ -24,3 +24,6 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Private notes and rough game stories; the finished text goes in src/content/
+drafts/

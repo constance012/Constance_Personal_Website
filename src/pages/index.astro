@@ -3,10 +3,10 @@ import { getCollection } from 'astro:content';
 import BootScreen from '../components/BootScreen.astro';
 import HomeCard from '../components/HomeCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGames } from '../lib/games';
 
-const games = await getCollection('games');
+const [featuredGame] = await getGames();
 const gpus = await getCollection('gpus');
-const featuredGame = games.find((game) => game.data.featured) ?? games[0];
 ---
 
 <BaseLayout description="Games and GPU collection of Constance Anderson (Lam Van Quoc), a game developer from Vietnam.">
@@ -20,7 +20,7 @@ const featuredGame = games.find((game) => game.data.featured) ?? games[0];
 
     <div class="cards">
       <HomeCard href="/games/" heading="Games" thumbnail={featuredGame?.data.cover}>
-        Jam entries and longer projects. See what I made and play it.
+        Mobile rhythm games and 72-hour jam entries. See how I made them, then play.
       </HomeCard>
       <HomeCard href="/gpus/" heading="GPU collection" thumbnail={gpus[0]?.data.photos[0]}>
         Graphics cards I collect, and the story behind each one.
