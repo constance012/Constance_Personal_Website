@@ -29,4 +29,5 @@ New songs and assets have to reach live players safely. The trickiest parts are 
 
 ## How I solved it
 
-Songs and assets are delivered through remote Addressables instead of being built into the app. A versioning system protects every delivery and reduces human mistakes.
+- **Safe delivery:** songs and assets reach players through remote Addressables instead of being built into the app. A versioning system protects every delivery and reduces human mistakes.
+- **Less memory, smoother loading:** large assets and services are loaded only when needed and unloaded after use. For example, the gameplay manager and the cosmetic theme are fully disposed of and unloaded before the game moves to the next scene. This keeps memory use low and the transitions between scenes smooth.
