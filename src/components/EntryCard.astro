@@ -9,15 +9,17 @@ interface Props {
   details: string;
   /** The page the whole card leads to. */
   href?: string;
+  /** Use h3 when the card sits under a section heading. */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { image, alt, heading, details, href } = Astro.props;
+const { image, alt, heading, details, href, headingLevel: Heading = 'h2' } = Astro.props;
 ---
 
 <li class="pixel-corners">
   <Image src={image} alt={alt} width={640} />
   <div>
-    <h2>{href ? <a href={href}>{heading}</a> : heading}</h2>
+    <Heading class="heading">{href ? <a href={href}>{heading}</a> : heading}</Heading>
     <p>{details}</p>
     <slot />
   </div>
@@ -43,7 +45,7 @@ const { image, alt, heading, details, href } = Astro.props;
     padding: 1rem;
   }
 
-  h2 {
+  .heading {
     font-size: 1.25rem;
   }
 

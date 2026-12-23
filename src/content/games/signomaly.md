@@ -7,6 +7,7 @@ role: "Main developer: core loop, gameplay and UI"
 teamSize: 3
 platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 59
+section: Personal
 cover: ../../assets/games/signomaly/cover.jpg
 screenshots:
   - image: ../../assets/games/signomaly/screenshot-1.jpg

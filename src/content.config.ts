@@ -3,6 +3,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** The sections of the games page, in the order they appear. */
+export const gameSections = ['Uplive', 'Personal'] as const;
+
 const games = defineCollection({
   loader: glob({ base: './src/content/games', pattern: '**/*.md' }),
   schema: ({ image }) =>
@@ -17,6 +20,7 @@ const games = defineCollection({
       platforms: z.string(),
       /** The game jam or the employer it was made for. */
       madeFor: z.string().optional(),
+      section: z.enum(gameSections),
       cover: image(),
       screenshots: z.array(z.strictObject({ image: image(), alt: z.string() })).min(1),
       /** A YouTube link plays on the page. Any other link opens in its own page. */

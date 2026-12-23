@@ -6,6 +6,7 @@ engine: Unity 2021.2
 role: Solo developer
 teamSize: 1
 platforms: Windows, macOS, Linux
+section: Personal
 cover: ../../assets/games/just-a-cube/cover.png
 screenshots:
   - image: ../../assets/games/just-a-cube/screenshot-1.png

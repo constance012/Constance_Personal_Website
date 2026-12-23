@@ -7,6 +7,7 @@ role: "Main developer: core loop, gameplay and UI"
 teamSize: 3
 platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 55
+section: Personal
 cover: ../../assets/games/necrogirl/cover.png
 screenshots:
   - image: ../../assets/games/necrogirl/screenshot-1.png

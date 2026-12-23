@@ -7,6 +7,7 @@ role: "Solo developer: code, art, audio and design"
 teamSize: 1
 platforms: Web, Windows, macOS, Linux
 madeFor: LOWREZJAM 2024
+section: Personal
 cover: ../../assets/games/motion-paradox/cover.png
 screenshots:
   - image: ../../assets/games/motion-paradox/screenshot-1.png

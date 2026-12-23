@@ -2,28 +2,50 @@
 import EntryCard from '../../components/EntryCard.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { gameSections } from '../../content.config';
 import { getGames } from '../../lib/games';
 
 const games = await getGames();
+const sections = gameSections
+  .map((name) => ({ name, games: games.filter(({ data }) => data.section === name) }))
+  .filter((section) => section.games.length > 0);
 ---
 
 <BaseLayout title="Games" description="Mobile rhythm games and game jam entries made by Constance Anderson.">
   <PageIntro heading="Games">
     Mobile games I work on at Uplive, and the games I made for jams and for fun.
   </PageIntro>
-  <ul class="entries">
-    {
-      games.map(({ id, data }) => (
-        <EntryCard
-          href={`/games/${id}/`}
-          image={data.cover}
-          alt={`Cover art of ${data.title}`}
-          heading={data.title}
-          details={[data.engine, data.year, data.madeFor].filter(Boolean).join(', ')}
-        >
-          <p>{data.summary}</p>
-        </EntryCard>
-      ))
-    }
-  </ul>
+  {
+    sections.map((section) => (
+      <section>
+        <h2>{section.name}</h2>
+        <ul class="entries">
+          {section.games.map(({ id, data }) => (
+            <EntryCard
+              href={`/games/${id}/`}
+              image={data.cover}
+              alt={`Cover art of ${data.title}`}
+              heading={data.title}
+              headingLevel="h3"
+              details={[data.engine, data.year, data.madeFor !== section.name && data.madeFor]
+                .filter(Boolean)
+                .join(', ')}
+            >
+              <p>{data.summary}</p>
+            </EntryCard>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </BaseLayout>
+
+<style>
+  section + section {
+    margin-top: 3.5rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+</style>

@@ -7,6 +7,7 @@ role: "Supporting developer: minor puzzle mechanics and other technical work"
 teamSize: 3
 platforms: Web
 madeFor: GMTK Game Jam 2025
+section: Personal
 cover: ../../assets/games/looping-doors/cover.jpg
 screenshots:
   - image: ../../assets/games/looping-doors/screenshot-1.jpg

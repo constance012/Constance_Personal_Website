@@ -7,6 +7,7 @@ role: "Solo developer: code, art, audio and design"
 teamSize: 1
 platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 54
+section: Personal
 cover: ../../assets/games/laboratory-of-doom/cover.png
 screenshots:
   - image: ../../assets/games/laboratory-of-doom/screenshot-1.png

@@ -7,6 +7,7 @@ role: "Main developer: core loop, gameplay and UI"
 teamSize: 3
 platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 57
+section: Personal
 cover: ../../assets/games/into-the-abyss/cover.png
 screenshots:
   - image: ../../assets/games/into-the-abyss/screenshot-1.png
