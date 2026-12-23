@@ -1,6 +1,6 @@
 ---
-// A 2-second, game-style loading screen. It plays once per visit, any click or key skips it,
-// and it never plays for visitors whose device asks for less motion.
+// A 2-second, game-style loading screen. It plays once per visit, and any click or key skips it.
+// It also plays when a device asks for less motion, because only a thin bar and text lines change.
 const log = [
   { text: '[Log] Initializing engine' },
   { text: '[Log] Loading scene "Home"' },
@@ -13,7 +13,6 @@ const log = [
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try {
       if (sessionStorage.getItem('booted')) return;
       sessionStorage.setItem('booted', 'yes');
