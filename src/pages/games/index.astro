@@ -1,0 +1,29 @@
+---
+import EntryCard from '../../components/EntryCard.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGames } from '../../lib/games';
+
+const games = await getGames();
+---
+
+<BaseLayout title="Games" description="Mobile rhythm games and game jam entries made by Constance Anderson.">
+  <PageIntro heading="Games">
+    Mobile games I work on at Uplive, and the games I made for jams and for fun.
+  </PageIntro>
+  <ul class="entries">
+    {
+      games.map(({ id, data }) => (
+        <EntryCard
+          href={`/games/${id}/`}
+          image={data.cover}
+          alt={`Cover art of ${data.title}`}
+          heading={data.title}
+          details={[data.engine, data.year, data.madeFor].filter(Boolean).join(', ')}
+        >
+          <p>{data.summary}</p>
+        </EntryCard>
+      ))
+    }
+  </ul>
+</BaseLayout>

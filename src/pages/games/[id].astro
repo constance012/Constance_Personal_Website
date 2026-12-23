@@ -1,0 +1,199 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Trailer from '../../components/Trailer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGames, playLabel } from '../../lib/games';
+
+export async function getStaticPaths() {
+  return (await getGames()).map((game) => ({ params: { id: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const { data } = game;
+const { Content } = await render(game);
+
+const facts = [
+  ['Role', data.role],
+  ['Team size', data.teamSize],
+  ['Engine', data.engine],
+  ['Platforms', data.platforms],
+  ['Year', data.year],
+  ['Made for', data.madeFor],
+].filter(([, value]) => value);
+
+const screenshots = await Promise.all(
+  data.screenshots.map(async ({ image, alt }) => ({
+    image,
+    alt,
+    full: (await getImage({ src: image })).src,
+  })),
+);
+const isPortrait = data.screenshots[0].image.height > data.screenshots[0].image.width;
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <article>
+    <header>
+      <p><a href="/games/">All games</a></p>
+      <h1>{data.title}</h1>
+      <p class="summary">{data.summary}</p>
+    </header>
+
+    <aside>
+      <Image src={data.cover} alt={`Cover art of ${data.title}`} width={640} loading="eager" />
+      <div class="links">
+        {
+          [data.playUrl ?? []].flat().map((url) => (
+            <a class="button" href={url}>
+              {playLabel(url)}
+            </a>
+          ))
+        }
+        {data.trailer && <Trailer url={data.trailer} title={data.title} poster={data.screenshots[0].image} />}
+        {data.codeUrl && <a href={data.codeUrl}>See the code on GitHub</a>}
+      </div>
+      <dl>
+        {
+          facts.map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+
+    <div class="story">
+      <Content />
+    </div>
+
+    <section>
+      <h2>Screenshots</h2>
+      <ul class:list={{ portrait: isPortrait }}>
+        {
+          screenshots.map(({ image, alt, full }) => (
+            <li>
+              <a href={full}>
+                <Image src={image} alt={alt} width={isPortrait ? 480 : 960} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  header,
+  section {
+    grid-column: 1 / -1;
+  }
+
+  .summary {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  aside {
+    grid-column: 2;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  aside > :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .links > :global(.button) {
+    text-align: center;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .story {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .story :global(h2) {
+    margin-top: 1rem;
+  }
+
+  .story :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 65ch;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .story :global(strong) {
+    color: var(--color-heading);
+  }
+
+  section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  section ul.portrait {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  }
+
+  section li a {
+    display: block;
+  }
+
+  section li :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 56rem) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside,
+    .story {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>

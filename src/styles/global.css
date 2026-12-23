@@ -66,6 +66,22 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-heading);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-heading);
+  color: var(--color-background);
+}
+
 a:hover {
   color: var(--color-heading);
 }
@@ -94,10 +110,6 @@ img {
     var(--q) 100%, var(--q) calc(100% - var(--p)), var(--p) calc(100% - var(--p)),
     var(--p) calc(100% - var(--q)), 0 calc(100% - var(--q))
   );
-}
-
-.pixel-art {
-  image-rendering: pixelated;
 }
 
 .entries {

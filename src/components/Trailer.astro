@@ -1,0 +1,65 @@
+---
+// Nothing is requested from YouTube until the visitor clicks. Without JavaScript it is a plain link.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { youtubeId } from '../lib/games';
+
+interface Props {
+  url: string;
+  title: string;
+  poster: ImageMetadata;
+}
+
+const { url, title, poster } = Astro.props;
+const video = youtubeId(url);
+const site = new URL(url).hostname === 'apps.apple.com' ? 'the App Store' : new URL(url).hostname;
+---
+
+{
+  video ? (
+    <a class="player" href={url} data-video={video} data-title={`${title} trailer`}>
+      <Image src={poster} alt="" width={960} />
+      <span class="button">Play trailer (YouTube)</span>
+    </a>
+  ) : (
+    <a class="button" href={url}>
+      Watch the trailer on {site}
+    </a>
+  )
+}
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-video]')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+      player.title = link.dataset.title ?? 'Trailer';
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0';
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+</script>
+
+<style>
+  .player {
+    position: relative;
+    display: block;
+    background: #1c101c;
+  }
+
+  .player :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .player .button {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+  }
+</style>
