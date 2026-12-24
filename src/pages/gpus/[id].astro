@@ -10,10 +10,7 @@ export async function getStaticPaths() {
 
 const { data, story, name, variant, summary, year } = Astro.props.gpu;
 const { Content } = story ? await render(story) : {};
-const photos = data.photos.map((image, index) => ({
-  image,
-  alt: `Photo ${index + 1} of the ${name}`,
-}));
+const [cover, ...others] = data.photos;
 ---
 
 <BaseLayout title={name} description={summary}>
@@ -21,7 +18,8 @@ const photos = data.photos.map((image, index) => ({
     heading={name}
     summary={summary}
     back={{ href: '/gpus/', text: 'All graphics cards' }}
-    cover={{ image: photos[0].image, alt: `Photo of the ${name}` }}
+    cover={{ image: cover, alt: `Photo of the ${name}` }}
+    linkCover
     facts={[
       ['Variant', variant],
       ['Chip maker', data.chipMaker],
@@ -34,8 +32,8 @@ const photos = data.photos.map((image, index) => ({
       ['Port condition', data.portsCondition],
       ['Box', data.box],
     ]}
-    galleryHeading="Photos"
-    gallery={photos}
+    galleryHeading="More photos"
+    gallery={others.map((image, index) => ({ image, alt: `Photo ${index + 2} of the ${name}` }))}
   >
     {Content ? <Content /> : <p>The story of this card is still being written.</p>}
   </DetailPage>

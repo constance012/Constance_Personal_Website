@@ -8,18 +8,25 @@ interface Props {
   summary: string;
   back: { href: string; text: string };
   cover: { image: ImageMetadata; alt: string };
+  /** Opens the cover at full size when clicked. */
+  linkCover?: boolean;
   /** Names and values, shown in this order. Empty values are left out. */
   facts: [name: string, value: string | number | undefined][];
   galleryHeading: string;
+  /** The pictures below the story. Left out when empty. */
   gallery: { image: ImageMetadata; alt: string }[];
 }
 
-const { heading, summary, back, cover, facts, galleryHeading, gallery } = Astro.props;
+const { heading, summary, back, cover, linkCover, facts, galleryHeading, gallery } = Astro.props;
 
+const fullSize = async (image: ImageMetadata) => (await getImage({ src: image })).src;
+const coverHref = linkCover ? await fullSize(cover.image) : undefined;
 const pictures = await Promise.all(
-  gallery.map(async ({ image, alt }) => ({ image, alt, full: (await getImage({ src: image })).src })),
+  gallery.map(async ({ image, alt }) => ({ image, alt, full: await fullSize(image) })),
 );
-const isPortrait = gallery[0].image.height > gallery[0].image.width;
+// The first picture decides how wide the columns are.
+const ratio = gallery.length > 0 ? gallery[0].image.width / gallery[0].image.height : 1;
+const shape = ratio < 0.9 ? 'portrait' : ratio > 1.1 ? 'landscape' : 'square';
 ---
 
 <article>
@@ -30,7 +37,15 @@ const isPortrait = gallery[0].image.height > gallery[0].image.width;
   </header>
 
   <aside>
-    <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+    {
+      coverHref ? (
+        <a class="cover" href={coverHref}>
+          <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+        </a>
+      ) : (
+        <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+      )
+    }
     {
       Astro.slots.has('links') && (
         <div class="links">
@@ -56,20 +71,22 @@ const isPortrait = gallery[0].image.height > gallery[0].image.width;
     <slot />
   </div>
 
-  <section>
-    <h2>{galleryHeading}</h2>
-    <ul class:list={{ portrait: isPortrait }}>
-      {
-        pictures.map(({ image, alt, full }) => (
-          <li>
-            <a href={full}>
-              <Image src={image} alt={alt} width={isPortrait ? 480 : 960} />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    pictures.length > 0 && (
+      <section>
+        <h2>{galleryHeading}</h2>
+        <ul class={shape}>
+          {pictures.map(({ image, alt, full }) => (
+            <li>
+              <a href={full}>
+                <Image src={image} alt={alt} width={shape === 'portrait' ? 480 : 960} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </article>
 
 <style>
@@ -96,7 +113,12 @@ const isPortrait = gallery[0].image.height > gallery[0].image.width;
     gap: 1.25rem;
   }
 
-  aside > :global(img) {
+  .cover {
+    display: block;
+  }
+
+  aside > :global(img),
+  .cover :global(img) {
     width: 100%;
     height: auto;
   }
@@ -156,6 +178,10 @@ const isPortrait = gallery[0].image.height > gallery[0].image.width;
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
+  }
+
+  section ul.square {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
 
   section ul.portrait {

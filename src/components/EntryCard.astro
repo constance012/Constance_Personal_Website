@@ -11,7 +11,7 @@ interface Props {
   href?: string;
   /** Use h3 when the card sits under a section heading. */
   headingLevel?: 'h2' | 'h3';
-  /** Photos fill the frame. Cover art is always shown whole. */
+  /** Photos fill a square frame. Cover art is always shown whole. */
   isPhoto?: boolean;
 }
 
@@ -42,6 +42,7 @@ const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhot
   }
 
   .photo :global(img) {
+    aspect-ratio: 1;
     object-fit: cover;
   }
 
