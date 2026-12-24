@@ -22,7 +22,7 @@ The hourly sync brings a card's details and photos from Google. The text is writ
 ## 2. Collect the facts
 
 1. **The row:** model, variant, overall condition, cooler condition, ports condition and box condition.
-2. **The photos:** the folder named after the Card ID in `Website GPU photos`. Look at the cooler (number of fans,
+2. **The photos:** the folder named after the Card ID in `Live GPU Photos`. Look at the cooler (number of fans,
    size, colours, artwork), the board size, and what came with the card. If a serial number is readable, follow the
    `photo-serial-blur` skill before anything else, because photos go public without a review.
 3. **Research:** launch date, launch price, chip generation, what was new about it, and how this version and its cooler

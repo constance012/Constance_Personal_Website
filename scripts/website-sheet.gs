@@ -9,8 +9,10 @@
 const WEBSITE_ACCOUNT = '';
 
 const SHEET_NAME = 'Website GPUs (automatic, do not edit)';
-const FOLDER_NAME = 'Website GPU photos';
-const REMOVED_NAME = 'Removed cards';
+// Both photo folders are kept here, inside My Drive. To move or rename them, change these lines.
+const HOME_PATH = ['Personal', 'Website Syncs'];
+const FOLDER_NAME = 'Live GPU Photos';
+const REMOVED_NAME = 'Removed Cards';
 // Long names, so they never clash with the settings of another script in the same project.
 const SHEET_SETTING = 'WEBSITE_GPU_SHEET_ID';
 const FOLDER_SETTING = 'WEBSITE_GPU_PHOTOS_FOLDER_ID';
@@ -25,14 +27,16 @@ const PUBLIC_COLUMNS = [
 /** Run once: makes the website spreadsheet and photo folder, shares them, and starts the timer. */
 function setUpWebsite() {
   if (!WEBSITE_ACCOUNT) throw new Error('Fill in WEBSITE_ACCOUNT at the top first.');
-  // Found by name first, so running this again never makes a second copy.
-  const sheetId =
-    findId(DriveApp.getFilesByName(SHEET_NAME)) || SpreadsheetApp.create(SHEET_NAME).getId();
-  const folderId =
-    findId(DriveApp.getFoldersByName(FOLDER_NAME)) || DriveApp.createFolder(FOLDER_NAME).getId();
+  const properties = PropertiesService.getScriptProperties();
+  // The existing ones are used first, so running this again never makes a second copy.
+  const sheet = findItem(DriveApp.getFilesByName(SHEET_NAME));
+  const sheetId = sheet ? sheet.getId() : SpreadsheetApp.create(SHEET_NAME).getId();
+  const savedId = properties.getProperty(FOLDER_SETTING);
+  const saved = savedId && DriveApp.getFolderById(savedId);
+  const folderId = (saved && !saved.isTrashed() ? saved : openFolder(openHome(), FOLDER_NAME)).getId();
   DriveApp.getFileById(sheetId).addViewer(WEBSITE_ACCOUNT);
   DriveApp.getFolderById(folderId).addViewer(WEBSITE_ACCOUNT);
-  PropertiesService.getScriptProperties().setProperties({
+  properties.setProperties({
     [SHEET_SETTING]: sheetId,
     [FOLDER_SETTING]: folderId,
   });
@@ -48,12 +52,22 @@ function setUpWebsite() {
 }
 
 /** The first item that is not in the trash, if any. */
-function findId(items) {
+function findItem(items) {
   while (items.hasNext()) {
     const item = items.next();
-    if (!item.isTrashed()) return item.getId();
+    if (!item.isTrashed()) return item;
   }
   return null;
+}
+
+/** The folder with this name inside another one. It is made if it does not exist. */
+function openFolder(parent, name) {
+  return findItem(parent.getFoldersByName(name)) || parent.createFolder(name);
+}
+
+/** The folder that holds both photo folders. */
+function openHome() {
+  return HOME_PATH.reduce(openFolder, DriveApp.getRootFolder());
 }
 
 /** Runs on the timer. Run it by hand to copy a change straight away. */
@@ -61,7 +75,11 @@ function updateWebsiteSheet() {
   const properties = PropertiesService.getScriptProperties();
   const cards = readCards();
   writeCards(SpreadsheetApp.openById(properties.getProperty(SHEET_SETTING)).getSheets()[0], cards);
-  arrangePhotoFolders(DriveApp.getFolderById(properties.getProperty(FOLDER_SETTING)), cards);
+  const home = openHome();
+  // Known by its ID, so the website still finds it after a move or a new name.
+  const photos = DriveApp.getFolderById(properties.getProperty(FOLDER_SETTING));
+  putFolder(photos, home, FOLDER_NAME);
+  arrangePhotoFolders(photos, home, cards);
 }
 
 /** The cards with "Photo?" ticked and "LISTED?" not ticked, public columns only. */
@@ -92,41 +110,42 @@ function writeCards(sheet, cards) {
   sheet.getRange(1, 1, rows.length, width).setNumberFormat('@').setValues(rows);
 }
 
+/** Moves and renames a folder, unless it already is where it belongs. */
+function putFolder(folder, parent, name) {
+  const parents = folder.getParents();
+  if (!parents.hasNext() || parents.next().getId() !== parent.getId()) folder.moveTo(parent);
+  if (folder.getName() !== name) folder.setName(name);
+}
+
 /**
- * Gives every card a photo folder, and moves the folders of other cards into "Removed cards".
- * Nothing is deleted. A card that comes back gets its old folder back, photos included.
+ * Gives every card a folder in "Live GPU Photos", and moves the folders of other cards into
+ * "Removed Cards". Nothing is deleted. A card that comes back gets its old folder back, photos included.
  */
-function arrangePhotoFolders(parent, cards) {
+function arrangePhotoFolders(photos, home, cards) {
   // An empty list is more likely a mistake in the spreadsheet than an empty collection.
   if (cards.length === 0) return;
   const nameOf = (folder) => folder.getName().trim().toLowerCase();
-  const isRemovedFolder = (folder) => nameOf(folder) === REMOVED_NAME.toLowerCase();
   const wanted = new Set(cards.map((card) => card[0].toLowerCase()));
 
-  const folders = listFolders(parent);
-  let removed = folders.find(isRemovedFolder);
-  const current = folders.filter((folder) => !isRemovedFolder(folder));
+  const removed = openFolder(home, REMOVED_NAME);
+  const current = listFolders(photos);
   const existing = new Set(current.map(nameOf));
 
-  const returning = removed
-    ? listFolders(removed).filter((folder) => wanted.has(nameOf(folder)) && !existing.has(nameOf(folder)))
-    : [];
-  returning.forEach((folder) => {
-    folder.moveTo(parent);
-    existing.add(nameOf(folder));
-  });
+  listFolders(removed)
+    .filter((folder) => wanted.has(nameOf(folder)) && !existing.has(nameOf(folder)))
+    .forEach((folder) => {
+      folder.moveTo(photos);
+      existing.add(nameOf(folder));
+    });
 
   cards
     .map((card) => card[0])
     .filter((id) => !existing.has(id.toLowerCase()))
-    .forEach((id) => parent.createFolder(id));
+    .forEach((id) => photos.createFolder(id));
 
   current
     .filter((folder) => !wanted.has(nameOf(folder)))
-    .forEach((folder) => {
-      removed = removed || parent.createFolder(REMOVED_NAME);
-      folder.moveTo(removed);
-    });
+    .forEach((folder) => folder.moveTo(removed));
 }
 
 /** The folders inside a folder, without the ones in the trash. */

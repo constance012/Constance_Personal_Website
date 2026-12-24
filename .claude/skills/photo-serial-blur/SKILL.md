@@ -11,7 +11,7 @@ the website uses only the blurred copy.
 
 ## 1. Get the photos
 
-- **From Google Drive:** find the folder named after the Card ID in `Website GPU photos` with the Google Drive
+- **From Google Drive:** find the folder named after the Card ID in `Live GPU Photos` with the Google Drive
   connector, list its images, and download each one. Skip an original that already has a `-blurred` copy, but check
   the copy.
 - **From this computer:** this is the safest way, because nothing can be published before the check. Offer it if the

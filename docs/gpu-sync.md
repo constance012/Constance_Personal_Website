@@ -6,11 +6,14 @@
 
 ## Everyday use
 
-- **Add a card:** tick `Photo?`. Within 15 minutes a folder named after its Card ID appears in **Website GPU photos**. Put the photos in it. The card appears once it has at least one photo.
+The photo folders are in Google Drive, under **My Drive > Personal > Website Syncs**.
+
+- **Add a card:** tick `Photo?`. Within 15 minutes a folder named after its Card ID appears in **Live GPU Photos**. Put the photos in it. The card appears once it has at least one photo.
 - **Choose the cover:** name that photo `cover`, such as `cover.jpg`. Without one, the first photo by name is used. It appears at the top of the card's page and is not repeated below.
 - **Photo shape:** square photos fit best. The photos after the cover sit in one row that scrolls sideways.
 - **Hide a serial number:** ask Claude Code to check the photos. It follows the `photo-serial-blur` skill and adds a copy such as `photo-2-blurred.jpeg` next to `photo-2.jpeg`. The website then uses only the copy.
-- **Remove a card:** tick `LISTED?`. Within 15 minutes its photo folder moves into **Removed cards**, inside **Website GPU photos**. Nothing is deleted. If the card returns, so does its folder. Any other folder made in **Website GPU photos** is moved there too.
+- **Remove a card:** tick `LISTED?`. Within 15 minutes its photo folder moves into **Removed Cards**. Nothing is deleted. If the card returns, so does its folder. Any other folder made in **Live GPU Photos** is moved there too.
+- **Move or rename the photo folders:** change `HOME_PATH`, `FOLDER_NAME` or `REMOVED_NAME` at the top of the script in Apps Script. The next run moves **Live GPU Photos**, and puts it back if it was moved by hand. Move **Removed Cards** yourself.
 - **Photo formats:** JPG, PNG or WebP. Other formats, such as an iPhone's HEIC, are skipped.
 - **Update at once:** run `updateWebsiteSheet` in Apps Script, then on GitHub open **Actions > Build and publish > Run workflow**.
 - **Do not change a Card ID** that is on the website. It names the photo folder, the text file and the page address.
