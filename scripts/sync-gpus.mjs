@@ -86,10 +86,7 @@ const BOX = {
   'Rough retail box': 'Retail box, worn',
 };
 
-const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-
 function toCard(row) {
-  const dead = row['IO Ports Condition'].match(/^died (.+)$/i)?.[1];
   const card = {
     cardId: row['Card ID'],
     brand: row.Manufacturer,
@@ -99,9 +96,6 @@ function toCard(row) {
     vram: [memory(row['VRAM Size (Gb)']), row['VRAM Type']].filter(Boolean).join(' '),
     memoryBus: bus(row['Memory Bus']),
     ports: row['IO Port Types'],
-    condition: sentence(row['Overall Condition']),
-    cooler: row['Cooler Condition'],
-    portsCondition: dead ? `Not working: ${dead.replace('ALL', 'all')}` : sentence(row['IO Ports Condition']),
     box: BOX[row['Box Condition']] ?? row['Box Condition'],
   };
   return Object.fromEntries(Object.entries(card).filter(([, value]) => value));
