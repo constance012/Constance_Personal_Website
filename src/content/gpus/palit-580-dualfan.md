@@ -14,4 +14,4 @@ It marks the peak of the Fermi generation. Palit also replaced NVIDIA's single-f
 
 ## Rarity
 
-**Rare in this form.** Most people picture the GTX 580 with NVIDIA's single-fan cooler. Palit's version, with two orange fans in a dark shroud with gold stripes, is a much less common sight. The GTX 580 also ran hot, so one that still runs after more than fifteen years, with this cooler in place, is a good find.
+**Rare in this form.** Most people picture the GTX 580 with NVIDIA's single-fan cooler. Palit's version, with two orange fans in a dark shroud with gold stripes, is a much less common sight. The GTX 580 also ran hot, so one that still runs after more than fifteen years, with this cooler in place, is a good find even without its box.
