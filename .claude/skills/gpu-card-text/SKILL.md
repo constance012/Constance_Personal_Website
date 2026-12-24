@@ -83,14 +83,17 @@ Weigh all of these:
 
 - **Version and cooler.** This matters most. A GT 430 is common, but a low-profile one with two fans is hard to find.
 - **Number sold:** price, time on sale, and who bought it.
-- **Overall condition.** An old card that still works is harder to find, above all if the model ran hot.
+- **Overall condition.** It can only raise the rarity. `Fully Functional` counts in the card's favour, because an old
+  card that still works is harder to find, above all if the model ran hot. With any other value, leave the condition out
+  of the paragraph and rate the card as if it were not known. A fault never lowers the rating.
 - **Box.** `Complete in box` raises the rarity, most of all for cheap cards, whose boxes were usually thrown away. It
   can be part of the rating: `Uncommon, and rare as a complete set.` Always mention the box, also when it is missing.
 
 Keep it true:
 
-- "Fully working" only when nothing is wrong. With a dead port or a stopped fan, write "still runs".
-- If the card does not work, never suggest that it does.
+- "Fully working" only when the overall condition is `Fully Functional` and the cooler and ports have no fault. If it is
+  `Fully Functional` with a dead port or a stopped fan, write "still runs".
+- If the overall condition is anything else, never suggest that the card works.
 - The page does not show the overall, cooler or port condition, so do not list faults in the text either. Tell the user
   about them in your reply.
 - Never mention what the user paid, or what the card is worth.
