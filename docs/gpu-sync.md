@@ -9,6 +9,7 @@
 - **Add a card:** tick `Photo?`. Within 15 minutes a folder named after its Card ID appears in **Website GPU photos**. Put the photos in it. The card appears once it has at least one photo.
 - **Choose the cover:** name that photo `cover`, such as `cover.jpg`. Without one, the first photo by name is used. It appears at the top of the card's page and is not repeated below.
 - **Photo shape:** square photos fit best. The photos after the cover sit in one row that scrolls sideways.
+- **Hide a serial number:** ask Claude Code to check the photos. It follows the `photo-serial-blur` skill and adds a copy such as `photo-2-blurred.jpeg` next to `photo-2.jpeg`. The website then uses only the copy.
 - **Remove a card:** tick `LISTED?`. Within 15 minutes its photo folder moves into **Removed cards**, inside **Website GPU photos**. Nothing is deleted. If the card returns, so does its folder. Any other folder made in **Website GPU photos** is moved there too.
 - **Photo formats:** JPG, PNG or WebP. Other formats, such as an iPhone's HEIC, are skipped.
 - **Update at once:** run `updateWebsiteSheet` in Apps Script, then on GitHub open **Actions > Build and publish > Run workflow**.

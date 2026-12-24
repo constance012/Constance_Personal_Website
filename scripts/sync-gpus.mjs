@@ -56,9 +56,16 @@ async function listFiles(auth, query) {
   return files;
 }
 
+/** Leaves out a photo when the folder also has a copy with "-blurred" after its name. */
+function skipOriginals(files) {
+  const baseName = ({ name }) => name.trim().toLowerCase().replace(/\.\w+$/, '');
+  const names = new Set(files.map(baseName));
+  return files.filter((file) => !names.has(`${baseName(file)}-blurred`));
+}
+
 /** The file named "cover" first, then the rest by name (2 before 10). */
 function sortPhotos(files) {
-  const isCover = ({ name }) => /^cover(\.\w+)?$/i.test(name.trim());
+  const isCover = ({ name }) => /^cover(-blurred)?(\.\w+)?$/i.test(name.trim());
   return files.sort(
     (a, b) => isCover(b) - isCover(a) || a.name.localeCompare(b.name, 'en', { numeric: true }),
   );
@@ -143,7 +150,7 @@ async function main() {
       const files = await Promise.all(
         matching.map(({ id }) => listFiles(auth, `'${id}' in parents and mimeType contains 'image/'`)),
       );
-      return { slug: slug(row['Card ID']), data: toCard(row), files: sortPhotos(files.flat()) };
+      return { slug: slug(row['Card ID']), data: toCard(row), files: sortPhotos(files.flatMap(skipOriginals)) };
     }),
   );
   const repeated = cards.find((card, index) => cards.findIndex((other) => other.slug === card.slug) !== index);
