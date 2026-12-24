@@ -14,4 +14,4 @@ Many players kept their 1080 Ti for years, which gave it a reputation as a card 
 
 ## Rarity
 
-**Uncommon.** The 1080 Ti sold well, but clean examples of the top versions are getting harder to find.
+**Uncommon.** The 1080 Ti sold well, but this was a more expensive top version. Its cooler is easy to recognize: the middle fan sits deeper than the other two, under a silver X. This one is fully working.

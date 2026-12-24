@@ -14,4 +14,4 @@ A card that asked its owner to take it apart and swap the cooler is a story of i
 
 ## Rarity
 
-**Rare.** It cost around $1,000 and was sold to a small group of enthusiasts.
+**Very rare.** It cost around $1,000 and was sold to a small group of enthusiasts. NVIDIA did not let other brands sell this card with their own coolers, so most kept NVIDIA's single-fan design. This one wears three fans because an owner fitted them by hand, and it is fully working.

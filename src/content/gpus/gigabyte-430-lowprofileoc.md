@@ -14,4 +14,4 @@ The low-profile board fits slim cases, so it suits a small period-correct PC. It
 
 ## Rarity
 
-**Common.** Budget cards like this one still turn up often.
+**Rare in this form.** The GT 430 itself is common, usually as a small board with one tiny fan. This version fits two fans side by side on a low-profile board, which few budget cards ever had. Finding one that is still fully working is harder again.

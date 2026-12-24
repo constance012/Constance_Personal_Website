@@ -14,4 +14,4 @@ It was the last great card of the Maxwell generation, known for how much extra s
 
 ## Rarity
 
-**Uncommon.** The 980 Ti sold well, but the next generation replaced it only a year later.
+**Uncommon.** The 980 Ti sold well, but the next generation replaced it only a year later. The all-metal shroud with three fans sets this version apart from the plain single-fan cards, and this one is fully working.

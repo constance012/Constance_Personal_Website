@@ -15,4 +15,4 @@ Few cards were built like this one, with magnesium parts, two vapor chambers and
 
 ## Rarity
 
-**Rare.** The price kept sales small, and reviewers already described it as rare when it was new.
+**Rare.** The price kept sales small, and reviewers already described it as rare when it was new. At launch, every brand sold it with this same NVIDIA cooler, so there is no special version to look for. The hard part is finding one that still runs.

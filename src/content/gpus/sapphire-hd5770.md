@@ -14,4 +14,4 @@ It was a favorite of its time, from the last generation sold under the ATI name,
 
 ## Rarity
 
-**Common, but less so with its box.** Many were sold, and few kept their packaging.
+**Uncommon.** Many were sold, so the card alone is easy to find. A fully working one with its box, manual and driver disc is not. The same red-haired character appears on the cooler and the box, and a label in Japanese shows that this one was sold in Japan.

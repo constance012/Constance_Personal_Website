@@ -14,4 +14,4 @@ ATI branding disappeared from Radeon cards later that year, so this is one of th
 
 ## Rarity
 
-**Uncommon.** The HD 5670 was a common budget card, but a boxed IceQ version is not.
+**Rare.** The HD 5670 was a common budget card, but the IceQ version was not. Few coolers look like this one, with its icy blue artwork and a blue fan in a clear housing. It is also fully working, and still has its box, manual and driver disc.
