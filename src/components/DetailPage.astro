@@ -1,0 +1,185 @@
+---
+// The layout of a single game or graphics card: facts beside the story, pictures below.
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  heading: string;
+  summary: string;
+  back: { href: string; text: string };
+  cover: { image: ImageMetadata; alt: string };
+  /** Names and values, shown in this order. Empty values are left out. */
+  facts: [name: string, value: string | number | undefined][];
+  galleryHeading: string;
+  gallery: { image: ImageMetadata; alt: string }[];
+}
+
+const { heading, summary, back, cover, facts, galleryHeading, gallery } = Astro.props;
+
+const pictures = await Promise.all(
+  gallery.map(async ({ image, alt }) => ({ image, alt, full: (await getImage({ src: image })).src })),
+);
+const isPortrait = gallery[0].image.height > gallery[0].image.width;
+---
+
+<article>
+  <header>
+    <p><a href={back.href}>{back.text}</a></p>
+    <h1>{heading}</h1>
+    <p class="summary">{summary}</p>
+  </header>
+
+  <aside>
+    <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+    {
+      Astro.slots.has('links') && (
+        <div class="links">
+          <slot name="links" />
+        </div>
+      )
+    }
+    <dl>
+      {
+        facts
+          .filter(([, value]) => value)
+          .map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+      }
+    </dl>
+  </aside>
+
+  <div class="story">
+    <slot />
+  </div>
+
+  <section>
+    <h2>{galleryHeading}</h2>
+    <ul class:list={{ portrait: isPortrait }}>
+      {
+        pictures.map(({ image, alt, full }) => (
+          <li>
+            <a href={full}>
+              <Image src={image} alt={alt} width={isPortrait ? 480 : 960} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  header,
+  section {
+    grid-column: 1 / -1;
+  }
+
+  .summary {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  aside {
+    grid-column: 2;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  aside > :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .links > :global(.button) {
+    text-align: center;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .story {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .story :global(h2) {
+    margin-top: 1rem;
+  }
+
+  .story :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 65ch;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .story :global(strong) {
+    color: var(--color-heading);
+  }
+
+  section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  section ul.portrait {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  }
+
+  section li a {
+    display: block;
+  }
+
+  section li :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 56rem) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside,
+    .story {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>
