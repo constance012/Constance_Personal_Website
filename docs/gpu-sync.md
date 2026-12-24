@@ -1,7 +1,7 @@
 # How the GPU collection stays up to date
 
 1. In the main spreadsheet, a card with `Photo?` ticked and `LISTED?` not ticked belongs on the website.
-2. Every 15 minutes, a script in that spreadsheet copies the public columns of those cards to a second spreadsheet, and makes a photo folder for each card. Prices are never copied.
+2. Every 15 minutes, a script in that spreadsheet copies the public columns of those cards to a second spreadsheet, and keeps a photo folder for each card. Prices are never copied.
 3. Every hour, GitHub reads the second spreadsheet and the photo folders. If something changed, it publishes the site again. If anything cannot be read, the live site stays as it is.
 
 ## Everyday use
@@ -9,7 +9,7 @@
 - **Add a card:** tick `Photo?`. Within 15 minutes a folder named after its Card ID appears in **Website GPU photos**. Put the photos in it. The card appears once it has at least one photo.
 - **Choose the cover:** name that photo `cover`, such as `cover.jpg`. Without one, the first photo by name is used. It appears at the top of the card's page and is not repeated below.
 - **Photo shape:** square photos fit best. The photos after the cover sit in one row that scrolls sideways.
-- **Remove a card:** tick `LISTED?`. Its photo folder is kept.
+- **Remove a card:** tick `LISTED?`. Within 15 minutes its photo folder moves into **Removed cards**, inside **Website GPU photos**. Nothing is deleted. If the card returns, so does its folder. Any other folder made in **Website GPU photos** is moved there too.
 - **Photo formats:** JPG, PNG or WebP. Other formats, such as an iPhone's HEIC, are skipped.
 - **Update at once:** run `updateWebsiteSheet` in Apps Script, then on GitHub open **Actions > Build and publish > Run workflow**.
 - **Do not change a Card ID** that is on the website. It names the photo folder, the text file and the page address.
