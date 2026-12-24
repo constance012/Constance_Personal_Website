@@ -13,7 +13,7 @@
 - **Photo formats:** JPG, PNG or WebP. Other formats, such as an iPhone's HEIC, are skipped.
 - **Update at once:** run `updateWebsiteSheet` in Apps Script, then on GitHub open **Actions > Build and publish > Run workflow**.
 - **Do not change a Card ID** that is on the website. It names the photo folder, the text file and the page address.
-- **Card texts** are in `src/content/gpus/`. A card without one shows its details only.
+- **Card texts** are in `src/content/gpus/`. A card without one shows its details only. To add one, ask Claude Code to write the text for that card. It follows the `gpu-card-text` skill in this project.
 
 ## Setup, once
 
