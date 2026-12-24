@@ -8,7 +8,7 @@
 
 - **Add a card:** tick `Photo?`. Within 15 minutes a folder named after its Card ID appears in **Website GPU photos**. Put the photos in it. The card appears once it has at least one photo.
 - **Choose the cover:** name that photo `cover`, such as `cover.jpg`. Without one, the first photo by name is used. It appears at the top of the card's page and is not repeated below.
-- **Photo shape:** square photos fit best. A cover plus 4 or 8 more fills the rows on a desktop screen.
+- **Photo shape:** square photos fit best. The photos after the cover sit in one row that scrolls sideways.
 - **Remove a card:** tick `LISTED?`. Its photo folder is kept.
 - **Photo formats:** JPG, PNG or WebP. Other formats, such as an iPhone's HEIC, are skipped.
 - **Update at once:** run `updateWebsiteSheet` in Apps Script, then on GitHub open **Actions > Build and publish > Run workflow**.

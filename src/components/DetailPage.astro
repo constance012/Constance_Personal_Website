@@ -15,18 +15,21 @@ interface Props {
   galleryHeading: string;
   /** The pictures below the story. Left out when empty. */
   gallery: { image: ImageMetadata; alt: string }[];
+  /** Shows the pictures in one row that scrolls sideways, instead of a grid. */
+  scrollGallery?: boolean;
 }
 
-const { heading, summary, back, cover, linkCover, facts, galleryHeading, gallery } = Astro.props;
+const { heading, summary, back, cover, linkCover, facts, galleryHeading, gallery, scrollGallery } =
+  Astro.props;
 
 const fullSize = async (image: ImageMetadata) => (await getImage({ src: image })).src;
 const coverHref = linkCover ? await fullSize(cover.image) : undefined;
 const pictures = await Promise.all(
   gallery.map(async ({ image, alt }) => ({ image, alt, full: await fullSize(image) })),
 );
-// The first picture decides how wide the columns are.
-const ratio = gallery.length > 0 ? gallery[0].image.width / gallery[0].image.height : 1;
-const shape = ratio < 0.9 ? 'portrait' : ratio > 1.1 ? 'landscape' : 'square';
+const isPortrait = gallery.length > 0 && gallery[0].image.height > gallery[0].image.width;
+const layout = scrollGallery ? 'strip' : isPortrait ? 'portrait' : 'landscape';
+const pictureWidth = { strip: 640, portrait: 480, landscape: 960 }[layout];
 ---
 
 <article>
@@ -75,11 +78,11 @@ const shape = ratio < 0.9 ? 'portrait' : ratio > 1.1 ? 'landscape' : 'square';
     pictures.length > 0 && (
       <section>
         <h2>{galleryHeading}</h2>
-        <ul class={shape}>
+        <ul class={layout}>
           {pictures.map(({ image, alt, full }) => (
             <li>
               <a href={full}>
-                <Image src={image} alt={alt} width={shape === 'portrait' ? 480 : 960} />
+                <Image src={image} alt={alt} width={pictureWidth} />
               </a>
             </li>
           ))}
@@ -180,8 +183,20 @@ const shape = ratio < 0.9 ? 'portrait' : ratio > 1.1 ? 'landscape' : 'square';
     list-style: none;
   }
 
-  section ul.square {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  /* Runs to the screen edges. The next photo is always partly visible on a phone. */
+  section ul.strip {
+    display: flex;
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 0.5rem var(--page-padding) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-padding);
+    scrollbar-color: var(--color-accent) var(--color-surface);
+  }
+
+  .strip li {
+    flex: 0 0 min(75%, 18rem);
+    scroll-snap-align: start;
   }
 
   section ul.portrait {
