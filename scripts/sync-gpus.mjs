@@ -82,7 +82,6 @@ function bus(width) {
 const BOX = {
   'Card only': 'No box, card only',
   'Accessories only': 'No box, accessories included',
-  'Good retail box': 'Retail box in good condition',
   'Rough retail box': 'Retail box, worn',
 };
 
