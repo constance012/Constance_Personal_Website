@@ -11,12 +11,14 @@ interface Props {
   href?: string;
   /** Use h3 when the card sits under a section heading. */
   headingLevel?: 'h2' | 'h3';
+  /** Photos fill a square frame. Cover art is always shown whole. */
+  isPhoto?: boolean;
 }
 
-const { image, alt, heading, details, href, headingLevel: Heading = 'h2' } = Astro.props;
+const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhoto } = Astro.props;
 ---
 
-<li class="pixel-corners">
+<li class:list={['pixel-corners', { photo: isPhoto }]}>
   <Image src={image} alt={alt} width={640} />
   <div>
     <Heading class="heading">{href ? <a href={href}>{heading}</a> : heading}</Heading>
@@ -37,6 +39,11 @@ const { image, alt, heading, details, href, headingLevel: Heading = 'h2' } = Ast
     aspect-ratio: 63 / 50; /* The shape of itch.io covers. */
     object-fit: contain;
     background: #1c101c;
+  }
+
+  .photo :global(img) {
+    aspect-ratio: 1;
+    object-fit: cover;
   }
 
   div {

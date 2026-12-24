@@ -27,3 +27,7 @@ Desktop.ini
 
 # Private notes and rough game stories; the finished text goes in src/content/
 drafts/
+
+# GPU cards and photos fetched from Google before each build
+src/generated/
+public/gpu-version.txt

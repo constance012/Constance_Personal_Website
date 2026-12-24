@@ -1,12 +1,15 @@
 name: Build and publish
 
 # Pull requests are only built. A merge into develop is built, then published.
+# Every hour the GPU spreadsheet and photos are checked, and the site is published if they changed.
 on:
   push:
     branches: [develop]
   pull_request:
     branches: [develop]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -18,15 +21,33 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ github.event_name != 'schedule' || steps.gpus.outputs.changed == 'true' }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
-      - name: Install, build and upload the site
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install packages
+        run: npm ci
+      # Only this step can see the Google key.
+      - name: Fetch the GPU collection
+        id: gpus
+        run: npm run sync-gpus -- ${{ github.event_name == 'schedule' && '--only-if-changed' || '' }}
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          GPU_SHEET_ID: ${{ secrets.GPU_SHEET_ID }}
+          GPU_PHOTOS_FOLDER_ID: ${{ secrets.GPU_PHOTOS_FOLDER_ID }}
+      - name: Build and upload the site
+        if: github.event_name != 'schedule' || steps.gpus.outputs.changed == 'true'
         uses: withastro/action@v6
 
   # Skipped when the build fails, so the live site stays as it was.
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop' && needs.build.outputs.publish == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:

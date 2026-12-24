@@ -1,15 +1,17 @@
 {
   "name": "constance-personal-website",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync-gpus": "node --env-file-if-exists=.env scripts/sync-gpus.mjs"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^5.3.1",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   }
 }

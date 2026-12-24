@@ -34,19 +34,35 @@ const games = defineCollection({
     }),
 });
 
+/** Written by scripts/sync-gpus.mjs from the spreadsheet and photo folder. Never edited by hand. */
 const gpus = defineCollection({
-  loader: glob({ base: './src/content/gpus', pattern: '**/*.md' }),
+  loader: glob({ base: './src/generated/gpus', pattern: '*.json' }),
   schema: ({ image }) =>
     z.strictObject({
-      model: z.string(),
+      cardId: z.string(),
       brand: z.string(),
+      model: z.string(),
       variant: z.string().optional(),
-      chipMaker: z.enum(['NVIDIA', 'AMD', 'Intel', 'Other']),
-      releaseYear: z.number().int(),
+      chipMaker: z.string(),
       vram: z.string(),
-      condition: z.string().optional(),
+      memoryBus: z.string().optional(),
+      ports: z.string().optional(),
+      box: z.string().optional(),
       photos: z.array(image()).min(1),
     }),
 });
 
-export const collections = { games, gpus };
+/** The text of a card. The file name is its Card ID in lowercase, with a hyphen for other signs. */
+const gpuStories = defineCollection({
+  loader: glob({ base: './src/content/gpus', pattern: '*.md' }),
+  schema: z.strictObject({
+    /** The full product name, such as GeForce GTX 1080. */
+    name: z.string(),
+    /** Only when the spreadsheet's wording does not suit the website. */
+    variant: z.string().optional(),
+    releaseYear: z.number().int(),
+    summary: z.string(),
+  }),
+});
+
+export const collections = { games, gpus, gpuStories };

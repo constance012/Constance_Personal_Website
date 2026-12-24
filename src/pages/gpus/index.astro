@@ -1,0 +1,34 @@
+---
+import EntryCard from '../../components/EntryCard.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGpus } from '../../lib/gpus';
+
+const gpus = await getGpus();
+---
+
+<BaseLayout title="GPU collection" description="The graphics card collection of Constance Anderson.">
+  <PageIntro heading="GPU collection">
+    {
+      gpus.length > 0
+        ? 'Graphics cards I keep, from budget classics to old flagships. Pick one to see its story.'
+        : 'The collection is on its way. Come back soon.'
+    }
+  </PageIntro>
+  <ul class="entries">
+    {
+      gpus.map(({ id, data, name, variant, summary, year }) => (
+        <EntryCard
+          href={`/gpus/${id}/`}
+          image={data.photos[0]}
+          alt={`Photo of the ${name}`}
+          isPhoto
+          heading={name}
+          details={[variant, year, data.vram].filter(Boolean).join(', ')}
+        >
+          <p>{summary}</p>
+        </EntryCard>
+      ))
+    }
+  </ul>
+</BaseLayout>

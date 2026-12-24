@@ -1,0 +1,226 @@
+---
+// The layout of a single game or graphics card: facts beside the story, pictures below.
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  heading: string;
+  summary: string;
+  back: { href: string; text: string };
+  cover: { image: ImageMetadata; alt: string };
+  /** Opens the cover at full size when clicked. */
+  linkCover?: boolean;
+  /** Names and values, shown in this order. Empty values are left out. */
+  facts: [name: string, value: string | number | undefined][];
+  galleryHeading: string;
+  /** The pictures below the story. Left out when empty. */
+  gallery: { image: ImageMetadata; alt: string }[];
+  /** Shows the pictures in one row that scrolls sideways, instead of a grid. */
+  scrollGallery?: boolean;
+}
+
+const { heading, summary, back, cover, linkCover, facts, galleryHeading, gallery, scrollGallery } =
+  Astro.props;
+
+const fullSize = async (image: ImageMetadata) => (await getImage({ src: image })).src;
+const coverHref = linkCover ? await fullSize(cover.image) : undefined;
+const pictures = await Promise.all(
+  gallery.map(async ({ image, alt }) => ({ image, alt, full: await fullSize(image) })),
+);
+const isPortrait = gallery.length > 0 && gallery[0].image.height > gallery[0].image.width;
+const layout = scrollGallery ? 'strip' : isPortrait ? 'portrait' : 'landscape';
+const pictureWidth = { strip: 640, portrait: 480, landscape: 960 }[layout];
+---
+
+<article>
+  <header>
+    <p><a href={back.href}>{back.text}</a></p>
+    <h1>{heading}</h1>
+    <p class="summary">{summary}</p>
+  </header>
+
+  <aside>
+    {
+      coverHref ? (
+        <a class="cover" href={coverHref}>
+          <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+        </a>
+      ) : (
+        <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
+      )
+    }
+    {
+      Astro.slots.has('links') && (
+        <div class="links">
+          <slot name="links" />
+        </div>
+      )
+    }
+    <dl>
+      {
+        facts
+          .filter(([, value]) => value)
+          .map(([name, value]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+      }
+    </dl>
+  </aside>
+
+  <div class="story">
+    <slot />
+  </div>
+
+  {
+    pictures.length > 0 && (
+      <section>
+        <h2>{galleryHeading}</h2>
+        <ul class={layout}>
+          {pictures.map(({ image, alt, full }) => (
+            <li>
+              <a href={full}>
+                <Image src={image} alt={alt} width={pictureWidth} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</article>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  header,
+  section {
+    grid-column: 1 / -1;
+  }
+
+  .summary {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  aside {
+    grid-column: 2;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .cover {
+    display: block;
+  }
+
+  aside > :global(img),
+  .cover :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .links > :global(.button) {
+    text-align: center;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .story {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .story :global(h2) {
+    margin-top: 1rem;
+  }
+
+  .story :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 65ch;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .story :global(strong) {
+    color: var(--color-heading);
+  }
+
+  section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Runs to the screen edges. The next photo is always partly visible on a phone. */
+  section ul.strip {
+    display: flex;
+    margin-inline: calc(-1 * var(--page-padding));
+    padding: 0.5rem var(--page-padding) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-padding);
+    scrollbar-color: var(--color-accent) var(--color-surface);
+  }
+
+  .strip li {
+    flex: 0 0 min(75%, 18rem);
+    scroll-snap-align: start;
+  }
+
+  section ul.portrait {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  }
+
+  section li a {
+    display: block;
+  }
+
+  section li :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 56rem) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside,
+    .story {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>
