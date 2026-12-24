@@ -5,8 +5,14 @@
  * Setup steps: docs/gpu-sync.md
  */
 
-// Paste the service account's email address here, then run setup() once.
+// Paste the service account's email address here, then run setUpWebsite() once.
 const WEBSITE_ACCOUNT = '';
+
+const SHEET_NAME = 'Website GPUs (automatic, do not edit)';
+const FOLDER_NAME = 'Website GPU photos';
+// Long names, so they never clash with the settings of another script in the same project.
+const SHEET_SETTING = 'WEBSITE_GPU_SHEET_ID';
+const FOLDER_SETTING = 'WEBSITE_GPU_PHOTOS_FOLDER_ID';
 
 const SOURCE_TAB = 'MAIN LIST';
 const HEADER_ROW = 2;
@@ -16,19 +22,19 @@ const PUBLIC_COLUMNS = [
 ];
 
 /** Run once: makes the website spreadsheet and photo folder, shares them, and starts the timer. */
-function setup() {
+function setUpWebsite() {
   if (!WEBSITE_ACCOUNT) throw new Error('Fill in WEBSITE_ACCOUNT at the top first.');
-  const properties = PropertiesService.getScriptProperties();
-  if (!properties.getProperty('SHEET_ID')) {
-    properties.setProperty('SHEET_ID', SpreadsheetApp.create('Website GPUs (automatic, do not edit)').getId());
-  }
-  if (!properties.getProperty('FOLDER_ID')) {
-    properties.setProperty('FOLDER_ID', DriveApp.createFolder('Website GPU photos').getId());
-  }
-  const sheetId = properties.getProperty('SHEET_ID');
-  const folderId = properties.getProperty('FOLDER_ID');
+  // Found by name first, so running this again never makes a second copy.
+  const sheetId =
+    findId(DriveApp.getFilesByName(SHEET_NAME)) || SpreadsheetApp.create(SHEET_NAME).getId();
+  const folderId =
+    findId(DriveApp.getFoldersByName(FOLDER_NAME)) || DriveApp.createFolder(FOLDER_NAME).getId();
   DriveApp.getFileById(sheetId).addViewer(WEBSITE_ACCOUNT);
   DriveApp.getFolderById(folderId).addViewer(WEBSITE_ACCOUNT);
+  PropertiesService.getScriptProperties().setProperties({
+    [SHEET_SETTING]: sheetId,
+    [FOLDER_SETTING]: folderId,
+  });
 
   ScriptApp.getProjectTriggers()
     .filter((trigger) => trigger.getHandlerFunction() === 'updateWebsiteSheet')
@@ -40,12 +46,21 @@ function setup() {
   console.log('GPU_PHOTOS_FOLDER_ID: ' + folderId);
 }
 
+/** The first item that is not in the trash, if any. */
+function findId(items) {
+  while (items.hasNext()) {
+    const item = items.next();
+    if (!item.isTrashed()) return item.getId();
+  }
+  return null;
+}
+
 /** Runs on the timer. Run it by hand to copy a change straight away. */
 function updateWebsiteSheet() {
   const properties = PropertiesService.getScriptProperties();
   const cards = readCards();
-  writeCards(SpreadsheetApp.openById(properties.getProperty('SHEET_ID')).getSheets()[0], cards);
-  makePhotoFolders(DriveApp.getFolderById(properties.getProperty('FOLDER_ID')), cards);
+  writeCards(SpreadsheetApp.openById(properties.getProperty(SHEET_SETTING)).getSheets()[0], cards);
+  makePhotoFolders(DriveApp.getFolderById(properties.getProperty(FOLDER_SETTING)), cards);
 }
 
 /** The cards with "Photo?" ticked and "LISTED?" not ticked, public columns only. */

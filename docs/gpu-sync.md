@@ -29,7 +29,7 @@
 1. Open the main spreadsheet, then **Extensions > Apps Script**.
 2. Add a new script file and paste in all of [`scripts/website-sheet.gs`](../scripts/website-sheet.gs).
 3. Paste the email address between the quotes of `WEBSITE_ACCOUNT`, and save.
-4. Choose `setup` in the toolbar and press **Run**. Google asks for your permission the first time.
+4. Choose `setUpWebsite` in the toolbar and press **Run**. Google asks for your permission the first time.
 5. The log shows two IDs. Keep it open for the next step.
 
 ### 3. Give GitHub the key
