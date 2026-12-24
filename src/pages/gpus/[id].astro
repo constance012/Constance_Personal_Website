@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import DetailPage from '../../components/DetailPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGpus } from '../../lib/gpus';
+
+export async function getStaticPaths() {
+  return (await getGpus()).map((gpu) => ({ params: { id: gpu.id }, props: { gpu } }));
+}
+
+const { data, story, name, variant, summary, year } = Astro.props.gpu;
+const { Content } = story ? await render(story) : {};
+const photos = data.photos.map((image, index) => ({
+  image,
+  alt: `Photo ${index + 1} of the ${name}`,
+}));
+---
+
+<BaseLayout title={name} description={summary}>
+  <DetailPage
+    heading={name}
+    summary={summary}
+    back={{ href: '/gpus/', text: 'All graphics cards' }}
+    cover={{ image: photos[0].image, alt: `Photo of the ${name}` }}
+    facts={[
+      ['Variant', variant],
+      ['Chip maker', data.chipMaker],
+      ['Release year', year],
+      ['Memory', data.vram],
+      ['Memory bus', data.memoryBus],
+      ['Ports', data.ports],
+      ['Condition', data.condition],
+      ['Cooler', data.cooler],
+      ['Port condition', data.portsCondition],
+      ['Box', data.box],
+    ]}
+    galleryHeading="Photos"
+    gallery={photos}
+  >
+    {Content ? <Content /> : <p>The story of this card is still being written.</p>}
+  </DetailPage>
+</BaseLayout>

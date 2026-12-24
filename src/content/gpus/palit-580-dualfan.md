@@ -1,0 +1,17 @@
+---
+name: GeForce GTX 580
+releaseYear: 2010
+summary: "Fermi done right: the flagship that fixed the GTX 480."
+---
+
+## History
+
+The GTX 480 was hot, loud and shipped with part of its chip turned off. The GTX 580 followed on November 9, 2010 for $499, with all 512 cores working and better cooling. Reviewers named it the fastest single-chip card you could buy.
+
+## For collectors
+
+It marks the peak of the Fermi generation. Palit also replaced NVIDIA's single-fan cooler with its own two-fan design, so it stands out from the reference cards.
+
+## Rarity
+
+**Uncommon.** It ran hot, and working examples are now more than fifteen years old.
