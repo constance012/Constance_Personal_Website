@@ -65,12 +65,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         Urgency</a>, my game about exploring open space in a small ship.
       </p>
     </div>
+    {/* Half size, so her pixels are as large as the detective's. */}
     <img
       class="character"
       src={laura.src}
       alt="Pixel art of a girl with a long blond ponytail that sways in the wind"
-      width={laura.width}
-      height={laura.height}
+      width={laura.width / 2}
+      height={laura.height / 2}
     />
   </div>
 
