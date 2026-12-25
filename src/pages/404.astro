@@ -1,0 +1,49 @@
+---
+// GitHub Pages shows this page for every address that does not exist.
+import detective from '../assets/about/detective.png';
+import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="There is no page at this address.">
+  <div class="not-found">
+    <div>
+      <PageIntro heading="Page not found">
+        My detective looked everywhere, but there is nothing at this address. The page may have moved,
+        or the graphics card may have left the collection.
+      </PageIntro>
+      <p class="links">
+        <a class="button" href="/">Back to the home page</a>
+        <a href="/games/">See my games</a>
+        <a href="/gpus/">See my graphics cards</a>
+      </p>
+    </div>
+    <img
+      src={detective.src}
+      alt="Pixel art of a detective in a brown coat and hat"
+      width={detective.width}
+      height={detective.height}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem clamp(2rem, 8vw, 6rem);
+    min-height: 55svh;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  img {
+    image-rendering: pixelated;
+  }
+</style>
