@@ -6,7 +6,6 @@ import experienceIcon from '../assets/about/experience.png';
 import hobbiesIcon from '../assets/about/hobbies.png';
 import laura from '../assets/about/laura.gif';
 import portrait from '../assets/about/portrait.jpg';
-import rifle from '../assets/about/rifle.png';
 import skillsIcon from '../assets/about/skills.png';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -34,14 +33,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         loading="eager"
       />
     </Fragment>
-    <img
-      slot="beside-heading"
-      class="rifle"
-      src={rifle.src}
-      alt="Pixel art of a rifle from Motion Paradox"
-      width={rifle.width * 2}
-      height={rifle.height * 2}
-    />
     I'm Constance Anderson, or Lam Van Quoc in Vietnam: a 24-ish <strong>game developer</strong>,
     pixel art hobbyist and GPU collector.
   </PageIntro>
@@ -173,15 +164,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     width: 100%;
     height: auto;
     margin-bottom: clamp(2rem, 5vh, 3rem);
-  }
-
-  /* The drawing is nearly as dark as the page, so it gets a light outline. */
-  .rifle {
-    --outline: 2px;
-    filter: drop-shadow(var(--outline) 0 var(--color-text))
-      drop-shadow(calc(-1 * var(--outline)) 0 var(--color-text))
-      drop-shadow(0 var(--outline) var(--color-text))
-      drop-shadow(0 calc(-1 * var(--outline)) var(--color-text));
   }
 
   .part {

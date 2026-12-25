@@ -16,7 +16,6 @@ const hasPicture = Astro.slots.has('picture');
   <div class="heading">
     {icon && <img class="icon" src={icon.src} alt="" width={64} height={64} />}
     <h1>{heading}</h1>
-    <slot name="beside-heading" />
   </div>
   <p><slot /></p>
 </div>

@@ -1,4 +1,5 @@
 ---
+import rifle from '../assets/rifle.png';
 import BootScreen from '../components/BootScreen.astro';
 import HomeCard from '../components/HomeCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,7 +15,16 @@ const [firstGpu] = await getGpus();
 
   <div class="home">
     <div class="intro">
-      <h1>Constance Anderson <span>Lam Van Quoc</span></h1>
+      <div class="name">
+        <h1>Constance Anderson <span>Lam Van Quoc</span></h1>
+        <img
+          class="rifle"
+          src={rifle.src}
+          alt="Pixel art of a rifle from Motion Paradox"
+          width={rifle.width * 2}
+          height={rifle.height * 2}
+        />
+      </div>
       <p class="role">Game developer from Vietnam</p>
     </div>
 
@@ -50,6 +60,31 @@ const [firstGpu] = await getGpus();
     min-height: 70svh;
   }
 
+  .name {
+    --name-size: clamp(2rem, 5vw, 3.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  h1 {
+    font-size: var(--name-size);
+  }
+
+  /*
+   * The drawing is nearly as dark as the page, so it gets a light outline. Its middle is 36px down
+   * the picture, and lines up with the middle of the name.
+   */
+  .rifle {
+    --outline: 2px;
+    margin-top: calc(0.575 * var(--name-size) - 36px);
+    image-rendering: pixelated;
+    filter: drop-shadow(var(--outline) 0 var(--color-text))
+      drop-shadow(calc(-1 * var(--outline)) 0 var(--color-text))
+      drop-shadow(0 var(--outline) var(--color-text))
+      drop-shadow(0 calc(-1 * var(--outline)) var(--color-text));
+  }
+
   h1 span {
     display: block;
     color: var(--color-text);
@@ -74,7 +109,20 @@ const [firstGpu] = await getGpus();
     }
   }
 
+  /* The name takes two lines, which leaves room for the rifle beside it. */
   @media (max-width: 36rem) {
+    .name {
+      column-gap: 0.75rem;
+    }
+
+    h1 {
+      flex: 0 1 min-content;
+    }
+
+    .rifle {
+      margin-top: 0;
+    }
+
     .cards {
       grid-template-columns: minmax(0, 1fr);
     }
