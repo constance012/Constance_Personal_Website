@@ -1,7 +1,8 @@
 name: Build and publish
 
 # Pull requests are only built. A merge into develop is built, then published.
-# Every hour the GPU spreadsheet and photos are checked, and the site is published if they changed.
+# The script in the GPU spreadsheet runs this workflow when a card or photo changed. As a backup, the
+# spreadsheet and photos are also checked every hour, and the site is published if they changed.
 on:
   push:
     branches: [develop]

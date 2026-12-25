@@ -1,7 +1,8 @@
 /**
  * Lives in the main GPU spreadsheet (Extensions > Apps Script), not on the website.
  * Every 15 minutes it copies the public columns of the cards to show into a second
- * spreadsheet, and moves checked photos into the live folder. Prices are never copied.
+ * spreadsheet, moves checked photos into the live folder, and tells GitHub to publish
+ * the website if something changed. Prices are never copied.
  * Setup steps: docs/gpu-sync.md
  */
 
@@ -19,6 +20,11 @@ const READY_NAME = 'ready.txt';
 // Long names, so they never clash with the settings of another script in the same project.
 const SHEET_SETTING = 'WEBSITE_GPU_SHEET_ID';
 const FOLDER_SETTING = 'WEBSITE_GPU_PHOTOS_FOLDER_ID';
+const PUBLISHED_SETTING = 'WEBSITE_GPU_LAST_PUBLISHED';
+// The token itself is only ever kept in Project Settings > Script Properties, never in this file.
+const TOKEN_SETTING = 'WEBSITE_GITHUB_TOKEN';
+const PUBLISH_URL =
+  'https://api.github.com/repos/constance012/constance012.github.io/actions/workflows/deploy.yml/dispatches';
 
 const SOURCE_TAB = 'MAIN LIST';
 const HEADER_ROW = 2;
@@ -92,6 +98,7 @@ function updateWebsiteSheet() {
     const incoming = openFolder(home, INCOMING_NAME);
     arrangePhotoFolders(live, incoming, openFolder(home, REMOVED_NAME), cards);
     publishCheckedPhotos(live, incoming, cards);
+    tellGitHub(properties, live, cards);
   } finally {
     lock.releaseLock();
   }
@@ -195,6 +202,45 @@ function publishCheckedPhotos(live, incoming, cards) {
     // Photos that were added after the check stay, and so does their folder.
     if (listItems(folder.getFiles()).length + listItems(folder.getFolders()).length === 0) folder.setTrashed(true);
   });
+}
+
+/** Starts publishing on GitHub if a shown card or photo changed since the last time. */
+function tellGitHub(properties, live, cards) {
+  const token = properties.getProperty(TOKEN_SETTING);
+  if (!token) {
+    console.log('No GitHub token, so changes wait for the hourly check on GitHub.');
+    return;
+  }
+  const folders = listItems(live.getFolders());
+  const shown = cards
+    .map((card) => ({
+      card,
+      photos: folders
+        .filter((folder) => nameOf(folder) === card[0].toLowerCase())
+        .flatMap((folder) => listItems(folder.getFiles()))
+        .map((file) => [file.getId(), file.getName(), file.getLastUpdated().getTime()].join(' '))
+        .sort(),
+    }))
+    .filter(({ photos }) => photos.length > 0);
+  // Only a short fingerprint is kept, because a setting has little room.
+  const { DigestAlgorithm, Charset } = Utilities;
+  const bytes = Utilities.computeDigest(DigestAlgorithm.SHA_256, JSON.stringify(shown), Charset.UTF_8);
+  const fingerprint = Utilities.base64Encode(bytes);
+  if (fingerprint === properties.getProperty(PUBLISHED_SETTING)) return;
+
+  const response = UrlFetchApp.fetch(PUBLISH_URL, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+    payload: JSON.stringify({ ref: 'develop' }),
+    muteHttpExceptions: true,
+  });
+  const status = response.getResponseCode();
+  if (status >= 300) {
+    throw new Error('GitHub answered ' + status + '. Has the token in ' + TOKEN_SETTING + ' expired?');
+  }
+  properties.setProperty(PUBLISHED_SETTING, fingerprint);
+  console.log('Something changed, so GitHub is publishing the website.');
 }
 
 /** Folder names are compared without capitals and outer spaces. */
