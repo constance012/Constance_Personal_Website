@@ -6,14 +6,23 @@ interface Props {
 const { heading } = Astro.props;
 ---
 
-<div>
-  <h1>{heading}</h1>
+<div class="intro">
+  <div class="heading">
+    <h1>{heading}</h1>
+    <slot name="beside-heading" />
+  </div>
   <p><slot /></p>
 </div>
 
 <style>
-  div {
+  .intro {
     margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
   }
 
   p {
