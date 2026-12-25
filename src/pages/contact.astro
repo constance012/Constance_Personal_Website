@@ -1,30 +1,45 @@
 ---
+import emailIcon from '../assets/contact/email.png';
+import facebookIcon from '../assets/contact/facebook.png';
+import githubIcon from '../assets/contact/github.png';
+import itchIcon from '../assets/contact/itch.png';
+import linkedinIcon from '../assets/contact/linkedin.png';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const email = 'lvq13302@gmail.com';
 const channels = [
-  { name: 'Email', address: email, href: `mailto:${email}`, about: 'Best for longer messages.' },
+  {
+    name: 'Email',
+    icon: emailIcon,
+    address: email,
+    href: `mailto:${email}`,
+    about: 'Best for longer messages.',
+  },
   {
     name: 'LinkedIn',
+    icon: linkedinIcon,
     address: 'in/constance012',
     href: 'https://www.linkedin.com/in/constance012/',
     about: 'My work history, and a good place to connect.',
   },
   {
     name: 'GitHub',
+    icon: githubIcon,
     address: 'constance012',
     href: 'https://github.com/constance012',
     about: 'The code of my games and of this website.',
   },
   {
     name: 'itch.io',
+    icon: itchIcon,
     address: 'constance012',
     href: 'https://constance012.itch.io/',
     about: 'My games, free to play. Comments are welcome.',
   },
   {
     name: 'Facebook',
+    icon: facebookIcon,
     address: 'lvq.002',
     href: 'https://www.facebook.com/lvq.002',
     about: 'Where fellow retro hardware collectors usually find me.',
@@ -41,13 +56,16 @@ const channels = [
   </PageIntro>
   <ul>
     {
-      channels.map(({ name, address, href, about }) => (
+      channels.map(({ name, icon, address, href, about }) => (
         <li class="pixel-corners">
-          <h2>
-            <a href={href}>{name}</a>
-          </h2>
-          <p class="address">{address}</p>
-          <p>{about}</p>
+          <img src={icon.src} alt="" width={48} height={48} />
+          <div>
+            <h2>
+              <a href={href}>{name}</a>
+            </h2>
+            <p class="address">{address}</p>
+            <p>{about}</p>
+          </div>
         </li>
       ))
     }
@@ -72,10 +90,16 @@ const channels = [
   li {
     position: relative;
     display: grid;
-    align-content: start;
-    gap: 0.25rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
     padding: 1.25rem;
     background: var(--color-surface);
+  }
+
+  /* The icons are 16x16, shown three times as large. */
+  img {
+    image-rendering: pixelated;
   }
 
   h2 {
@@ -95,7 +119,7 @@ const channels = [
   }
 
   .address {
-    margin-bottom: 0.5rem;
+    margin-block: 0.25rem 0.5rem;
     color: var(--color-link);
     overflow-wrap: anywhere;
   }
