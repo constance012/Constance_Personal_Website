@@ -3,6 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import '@fontsource-variable/lexend';
+import fontFile from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import defaultPreview from '../assets/link-preview.png';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -46,6 +47,8 @@ const previewAlt = preview?.alt ?? 'Pixel art of a bedroom on a rainy night, wit
     <meta property="og:image:height" content={previewHeight} />
     <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content={previewWidth > 1.5 * previewHeight ? 'summary_large_image' : 'summary'} />
+    <!-- Loads the font early, so the text does not move when it arrives. -->
+    <link rel="preload" as="font" type="font/woff2" href={fontFile} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
