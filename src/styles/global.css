@@ -117,6 +117,16 @@ img {
   max-width: 100%;
 }
 
+/* Read aloud by screen readers, but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Corners cut in square steps, like low-resolution pixel art. */
 .pixel-corners {
   --p: var(--pixel);
