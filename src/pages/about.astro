@@ -134,10 +134,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <section>
     <h2>Outside of work</h2>
-    <p>
-      I draw pixel art, collect <a href="/gpus/">graphics cards</a>, and love cars, aviation, and
-      American and British music. If you do too, <a href="/contact/">say hello</a>.
-    </p>
+    <div class="part">
+      <div class="text">
+        <p>
+          I draw pixel art, collect <a href="/gpus/">graphics cards</a>, and love cars, aviation, and
+          American and British music. If you do too, <a href="/contact/">say hello</a>.
+        </p>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
@@ -178,15 +182,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .part {
     display: grid;
-    grid-template-columns: minmax(0, 65ch) 16rem;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) 16rem;
     align-items: center;
-    gap: 2rem;
+    gap: 2rem 3rem;
   }
 
   .text {
     display: grid;
     gap: 1rem;
+  }
+
+  /* The text fills the space up to the character beside it. */
+  .text p {
+    max-width: none;
   }
 
   .jobs {
