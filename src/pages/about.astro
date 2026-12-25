@@ -2,9 +2,12 @@
 import { Image } from 'astro:assets';
 import bedroom from '../assets/about/bedroom.gif';
 import detective from '../assets/about/detective.png';
+import experienceIcon from '../assets/about/experience.png';
+import hobbiesIcon from '../assets/about/hobbies.png';
 import laura from '../assets/about/laura.gif';
 import portrait from '../assets/about/portrait.jpg';
 import rifle from '../assets/about/rifle.png';
+import skillsIcon from '../assets/about/skills.png';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -72,7 +75,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
   <section>
-    <h2>Experience and education</h2>
+    <h2><img src={experienceIcon.src} alt="" width={48} height={48} />Experience and education</h2>
     <div class="part">
       <div class="text jobs">
         <div>
@@ -111,7 +114,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section>
-    <h2>Skills</h2>
+    <h2><img src={skillsIcon.src} alt="" width={48} height={48} />Skills</h2>
     <dl>
       <div>
         <dt>Main skills</dt>
@@ -133,7 +136,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section>
-    <h2>Outside of work</h2>
+    <h2><img src={hobbiesIcon.src} alt="" width={48} height={48} />Outside of work</h2>
     <div class="part">
       <div class="text">
         <p>
@@ -209,7 +212,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-top: 3.5rem;
   }
 
+  /* The icons are 16x16, shown three times as large. */
   h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 1.25rem;
   }
 
