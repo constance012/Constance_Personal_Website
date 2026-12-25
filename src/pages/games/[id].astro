@@ -14,7 +14,11 @@ const { data } = game;
 const { Content } = await render(game);
 ---
 
-<BaseLayout title={data.title} description={data.summary}>
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  preview={{ image: data.cover, alt: `Cover art of ${data.title}` }}
+>
   <DetailPage
     heading={data.title}
     summary={data.summary}

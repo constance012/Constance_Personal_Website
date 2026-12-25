@@ -13,7 +13,11 @@ const { Content } = story ? await render(story) : {};
 const [cover, ...others] = data.photos;
 ---
 
-<BaseLayout title={name} description={summary}>
+<BaseLayout
+  title={name}
+  description={summary}
+  preview={{ image: cover, alt: `Photo of the ${name}` }}
+>
   <DetailPage
     heading={name}
     summary={summary}
