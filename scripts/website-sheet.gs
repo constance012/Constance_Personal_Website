@@ -1,7 +1,7 @@
 /**
  * Lives in the main GPU spreadsheet (Extensions > Apps Script), not on the website.
  * Every 15 minutes it copies the public columns of the cards to show into a second
- * spreadsheet, and keeps a photo folder for each of them. Prices are never copied.
+ * spreadsheet, and moves checked photos into the live folder. Prices are never copied.
  * Setup steps: docs/gpu-sync.md
  */
 
@@ -9,10 +9,13 @@
 const WEBSITE_ACCOUNT = '';
 
 const SHEET_NAME = 'Website GPUs (automatic, do not edit)';
-// Both photo folders are kept here, inside My Drive. To move or rename them, change these lines.
+// All photo folders are kept here, inside My Drive. To move or rename them, change these lines.
 const HOME_PATH = ['Personal', 'Website Syncs'];
+const INCOMING_NAME = 'Photos to Check';
 const FOLDER_NAME = 'Live GPU Photos';
 const REMOVED_NAME = 'Removed Cards';
+// This file in a card's folder in "Photos to Check" lists the photos to publish or delete.
+const READY_NAME = 'ready.txt';
 // Long names, so they never clash with the settings of another script in the same project.
 const SHEET_SETTING = 'WEBSITE_GPU_SHEET_ID';
 const FOLDER_SETTING = 'WEBSITE_GPU_PHOTOS_FOLDER_ID';
@@ -65,21 +68,33 @@ function openFolder(parent, name) {
   return findItem(parent.getFoldersByName(name)) || parent.createFolder(name);
 }
 
-/** The folder that holds both photo folders. */
+/** The folder that holds all photo folders. */
 function openHome() {
   return HOME_PATH.reduce(openFolder, DriveApp.getRootFolder());
 }
 
-/** Runs on the timer. Run it by hand to copy a change straight away. */
+/** Runs on the timer. Run it by hand to update the website straight away. */
 function updateWebsiteSheet() {
-  const properties = PropertiesService.getScriptProperties();
-  const cards = readCards();
-  writeCards(SpreadsheetApp.openById(properties.getProperty(SHEET_SETTING)).getSheets()[0], cards);
-  const home = openHome();
-  // Known by its ID, so the website still finds it after a move or a new name.
-  const photos = DriveApp.getFolderById(properties.getProperty(FOLDER_SETTING));
-  putFolder(photos, home, FOLDER_NAME);
-  arrangePhotoFolders(photos, home, cards);
+  // One run at a time, so two runs never move the same photos.
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return;
+  try {
+    const properties = PropertiesService.getScriptProperties();
+    const cards = readCards();
+    writeCards(SpreadsheetApp.openById(properties.getProperty(SHEET_SETTING)).getSheets()[0], cards);
+    // An empty list is more likely a mistake in the spreadsheet than an empty collection.
+    if (cards.length === 0) return;
+
+    const home = openHome();
+    // Known by its ID, so the website still finds it after a move or a new name.
+    const live = DriveApp.getFolderById(properties.getProperty(FOLDER_SETTING));
+    putFolder(live, home, FOLDER_NAME);
+    const incoming = openFolder(home, INCOMING_NAME);
+    arrangePhotoFolders(live, incoming, openFolder(home, REMOVED_NAME), cards);
+    publishCheckedPhotos(live, incoming, cards);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** The cards with "Photo?" ticked and "LISTED?" not ticked, public columns only. */
@@ -118,43 +133,86 @@ function putFolder(folder, parent, name) {
 }
 
 /**
- * Gives every card a folder in "Live GPU Photos", and moves the folders of other cards into
- * "Removed Cards". Nothing is deleted. A card that comes back gets its old folder back, photos included.
+ * Moves the folders of cards that left the website into "Removed Cards", and back if they return.
+ * A new card gets a folder in "Photos to Check". Its live folder follows with its first checked photo.
  */
-function arrangePhotoFolders(photos, home, cards) {
-  // An empty list is more likely a mistake in the spreadsheet than an empty collection.
-  if (cards.length === 0) return;
-  const nameOf = (folder) => folder.getName().trim().toLowerCase();
+function arrangePhotoFolders(live, incoming, removed, cards) {
   const wanted = new Set(cards.map((card) => card[0].toLowerCase()));
-
-  const removed = openFolder(home, REMOVED_NAME);
-  const current = listFolders(photos);
+  const current = listItems(live.getFolders());
   const existing = new Set(current.map(nameOf));
 
-  listFolders(removed)
+  listItems(removed.getFolders())
     .filter((folder) => wanted.has(nameOf(folder)) && !existing.has(nameOf(folder)))
     .forEach((folder) => {
-      folder.moveTo(photos);
+      folder.moveTo(live);
       existing.add(nameOf(folder));
     });
+  current.filter((folder) => !wanted.has(nameOf(folder))).forEach((folder) => folder.moveTo(removed));
 
-  cards
-    .map((card) => card[0])
-    .filter((id) => !existing.has(id.toLowerCase()))
-    .forEach((id) => photos.createFolder(id));
-
-  current
-    .filter((folder) => !wanted.has(nameOf(folder)))
-    .forEach((folder) => folder.moveTo(removed));
+  listItems(incoming.getFolders()).forEach((folder) => existing.add(nameOf(folder)));
+  cards.forEach(([id]) => {
+    if (existing.has(id.toLowerCase())) return;
+    incoming.createFolder(id);
+    existing.add(id.toLowerCase());
+  });
 }
 
-/** The folders inside a folder, without the ones in the trash. */
-function listFolders(parent) {
+/**
+ * Publishes the photos that were checked, and clears them from "Photos to Check". Each line of
+ * ready.txt is "publish <file ID>" or "delete <file ID>". A published photo replaces a live one with
+ * the same name. Replaced and deleted photos stay in the trash of Google Drive for 30 days.
+ */
+function publishCheckedPhotos(live, incoming, cards) {
+  listItems(incoming.getFolders()).forEach((folder) => {
+    const card = cards.find((other) => other[0].toLowerCase() === nameOf(folder));
+    const ready = findItem(folder.getFilesByName(READY_NAME));
+    if (!card || !ready) return;
+
+    const files = listItems(folder.getFiles());
+    const lines = ready.getBlob().getDataAsString().split('\n').map((line) => line.trim().split(/\s+/));
+    const marked = (action) =>
+      files.filter((file) => lines.some(([first, id]) => first === action && id === file.getId()));
+    const publish = marked('publish');
+    const remove = marked('delete');
+    const changed = publish.concat(remove).filter((file) => file.getLastUpdated() > ready.getDateCreated());
+    if (changed.length > 0) {
+      const names = changed.map((file) => file.getName()).join(', ');
+      console.warn(card[0] + ': not published, because these photos changed after the check: ' + names);
+      return;
+    }
+
+    if (publish.length > 0) {
+      const target =
+        listItems(live.getFolders()).find((other) => nameOf(other) === nameOf(folder)) || live.createFolder(card[0]);
+      const names = new Set(publish.map(photoName));
+      listItems(target.getFiles())
+        .filter((file) => names.has(photoName(file)))
+        .forEach((file) => file.setTrashed(true));
+      publish.forEach((file) => file.moveTo(target));
+    }
+    // The list goes last, so a run that was cut short is finished by the next one.
+    remove.concat(ready).forEach((file) => file.setTrashed(true));
+    // Photos that were added after the check stay, and so does their folder.
+    if (listItems(folder.getFiles()).length + listItems(folder.getFolders()).length === 0) folder.setTrashed(true);
+  });
+}
+
+/** Folder names are compared without capitals and outer spaces. */
+function nameOf(item) {
+  return item.getName().trim().toLowerCase();
+}
+
+/** "Photo-2-blurred.jpeg" and "photo-2.png" are the same photo. */
+function photoName(file) {
+  return nameOf(file).replace(/\.\w+$/, '').replace(/-blurred$/, '');
+}
+
+/** All files or folders, without the ones in the trash. */
+function listItems(items) {
   const found = [];
-  const folders = parent.getFolders();
-  while (folders.hasNext()) {
-    const folder = folders.next();
-    if (!folder.isTrashed()) found.push(folder);
+  while (items.hasNext()) {
+    const item = items.next();
+    if (!item.isTrashed()) found.push(item);
   }
   return found;
 }
