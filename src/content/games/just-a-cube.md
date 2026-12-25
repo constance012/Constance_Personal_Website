@@ -15,6 +15,8 @@ screenshots:
     alt: The cube seen from further away, with blocks curving ahead
   - image: ../../assets/games/just-a-cube/screenshot-3.png
     alt: The runway seen from above, with blocks forming a cross
+  - image: ../../assets/games/just-a-cube/screenshot-4.png
+    alt: The runway tilting, with blocks curving across the path of the cube
 playUrl: https://constance012.itch.io/just-a-cube
 codeUrl: https://github.com/constance012/Just_A_Cube
 ---

@@ -18,6 +18,10 @@ screenshots:
     alt: A keypad asking for a passcode, with a safe in the background
   - image: ../../assets/games/signomaly/screenshot-4.jpg
     alt: A long corridor with a row of lamps
+  - image: ../../assets/games/signomaly/screenshot-5.jpg
+    alt: A speaker on a brick wall, with a character called Mico saying good luck
+  - image: ../../assets/games/signomaly/screenshot-6.jpg
+    alt: Two security cameras above a brick room full of lamps
 playUrl: https://constance012.itch.io/signomaly
 jamUrl: https://ldjam.com/events/ludum-dare/59/signomaly
 codeUrl: https://github.com/constance012/LD59_Signomaly

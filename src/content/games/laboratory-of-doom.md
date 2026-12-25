@@ -18,6 +18,10 @@ screenshots:
     alt: The flashlight beam catching monsters in a dark corridor
   - image: ../../assets/games/laboratory-of-doom/screenshot-4.png
     alt: The flashlight pointed at monsters in the next room
+  - image: ../../assets/games/laboratory-of-doom/screenshot-5.png
+    alt: The full inventory, with a keycard dropped on the floor to make room
+  - image: ../../assets/games/laboratory-of-doom/screenshot-6.png
+    alt: The open inventory, showing the details of the pistol
 playUrl: https://constance012.itch.io/laboratory-of-doom
 jamUrl: https://ldjam.com/events/ludum-dare/54/laboratory-of-doom
 codeUrl: https://github.com/constance012/LD54_Laboratory_Of_Doom
