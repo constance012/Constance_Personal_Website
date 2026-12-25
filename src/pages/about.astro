@@ -28,21 +28,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       width={rifle.width * 2}
       height={rifle.height * 2}
     />
-    I'm Constance Anderson, or Lam Van Quoc in Vietnam: a 24-ish game developer, pixel art hobbyist
-    and GPU collector.
+    I'm Constance Anderson, or Lam Van Quoc in Vietnam: a 24-ish <strong>game developer</strong>,
+    pixel art hobbyist and GPU collector.
   </PageIntro>
 
   <div class="part">
     <div class="text">
       <p>
         I started teaching myself Unity in 2022, while studying software engineering. Since January
-        2025 I have been a full-time Unity developer at <a href="https://uplive.zone/">Uplive</a>,
-        and I am grateful to have found my dream job.
+        2025 I have been a <strong>full-time Unity developer</strong> at <a href="https://uplive.zone/"
+          >Uplive</a
+        >, and I am grateful to have found my dream job.
       </p>
       <p>
-        What I like most is game jams. Making a game from scratch in a few days pushes my skills to
+        What I like most is <strong>game jams</strong>. Making a game from scratch in a few days pushes my skills to
         the limit, and it is how I practice pixel art and game design. I often join with friends,
-        under names we picked together: Hiyuka Studios and, most recently, Aforge Studios. Our
+        under names we picked together: <em>Hiyuka Studios</em> and, most recently, <em>Aforge Studios</em>. Our
         latest entry is <a href="/games/signomaly/">Signomaly</a>, made for Ludum Dare 59.
       </p>
       <p>
@@ -67,11 +68,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <h3>Unity developer at Uplive</h3>
           <p class="dates">January 2025 to now</p>
           <p>
-            I work in a team of about 15 and have contributed to at least four rhythm games for iOS
-            and Android, such as <a href="/games/piano-dream-tiles-4/">Piano Dream Tiles 4</a> and{' '}
-            <a href="/games/piano-magic-notes-7/">Piano Magic Notes 7</a>. I build new features,
-            manage remotely loaded assets, and improve performance and app size, together with
-            designers, product owners and audio teams.
+            I work in a team of about 15 and have contributed to <strong>at least four rhythm
+            games</strong> for iOS and Android, such as <a href="/games/piano-dream-tiles-4/">Piano Dream Tiles 4</a> and{' '}
+            <a href="/games/piano-magic-notes-7/">Piano Magic Notes 7</a>. I build <strong>new features</strong>,
+            manage <strong>remotely loaded assets</strong>, and improve <strong>performance and app
+            size</strong>, together with designers, product owners and audio teams.
           </p>
         </div>
         <div>
@@ -79,12 +80,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p class="dates">July 2022 to now</p>
           <p>
             I make <a href="/games/">my own games</a>, some alone and some with friends. On the solo
-            ones I handle the code, art, audio and design.
+            ones I handle the <strong>code, art, audio and design</strong>.
           </p>
         </div>
         <div>
           <h3>Saigon University</h3>
-          <p>I studied there with a major in Computer Software Engineering.</p>
+          <p>I studied there with a major in <strong>Computer Software Engineering</strong>.</p>
         </div>
       </div>
       <img
@@ -130,6 +131,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
+  strong {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  em {
+    color: var(--color-heading);
+  }
+
   img {
     image-rendering: pixelated;
   }
