@@ -158,6 +158,11 @@ const pictureWidth = { strip: 640, portrait: 480, landscape: 960 }[layout];
     gap: 1rem;
   }
 
+  /* The text fills the space up to the facts beside it. */
+  .story :global(p) {
+    max-width: none;
+  }
+
   .story :global(h2) {
     margin-top: 1rem;
   }
@@ -165,7 +170,6 @@ const pictureWidth = { strip: 640, portrait: 480, landscape: 960 }[layout];
   .story :global(ul) {
     display: grid;
     gap: 0.5rem;
-    max-width: 65ch;
     margin: 0;
     padding-left: 1.25rem;
   }
