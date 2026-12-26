@@ -71,18 +71,10 @@ const [firstGpu] = await getGpus();
     font-size: var(--name-size);
   }
 
-  /*
-   * The drawing is nearly as dark as the page, so it gets a light outline. Its middle is 36px down
-   * the picture, and lines up with the middle of the name.
-   */
+  /* The middle of the drawing is 36px down the picture, and lines up with the middle of the name. */
   .rifle {
-    --outline: 2px;
     margin-top: calc(0.575 * var(--name-size) - 36px);
     image-rendering: pixelated;
-    filter: drop-shadow(var(--outline) 0 var(--color-text))
-      drop-shadow(calc(-1 * var(--outline)) 0 var(--color-text))
-      drop-shadow(0 var(--outline) var(--color-text))
-      drop-shadow(0 calc(-1 * var(--outline)) var(--color-text));
   }
 
   h1 span {
