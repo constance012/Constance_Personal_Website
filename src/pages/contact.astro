@@ -1,4 +1,5 @@
 ---
+import cvIcon from '../assets/contact/cv.png';
 import emailIcon from '../assets/contact/email.png';
 import facebookIcon from '../assets/contact/facebook.png';
 import githubIcon from '../assets/contact/github.png';
@@ -71,7 +72,7 @@ const channels = [
     }
   </ul>
   <section>
-    <h2>My CV</h2>
+    <h2><img src={cvIcon.src} alt="" width={48} height={48} />My CV</h2>
     <p>Three pages about my work, skills and games.</p>
     <a class="button" href="/lam-van-quoc-cv.pdf">Open my CV (PDF)</a>
   </section>
@@ -141,6 +142,12 @@ const channels = [
   li a:focus-visible::after {
     outline: 3px solid var(--color-heading);
     outline-offset: -8px;
+  }
+
+  section h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
   }
 
   section {
