@@ -18,6 +18,10 @@ screenshots:
     alt: Burning gears racing toward the player
   - image: ../../assets/games/motion-paradox/screenshot-4.png
     alt: The player firing a spread of bullets at flying gears
+  - image: ../../assets/games/motion-paradox/screenshot-5.png
+    alt: Dr. Emit choosing which type of portal to construct
+  - image: ../../assets/games/motion-paradox/screenshot-6.png
+    alt: Burning gears closing in on the player from several sides
 playUrl: https://constance012.itch.io/motion-paradox
 jamUrl: https://itch.io/jam/lowrezjam-2024/rate/2898745
 codeUrl: https://github.com/constance012/LOWREZJAM_2024_Motion_Paradox

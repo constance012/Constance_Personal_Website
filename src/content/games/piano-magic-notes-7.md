@@ -16,6 +16,8 @@ screenshots:
     alt: Black tiles falling over a red theme, with a perfect-hit counter above
   - image: ../../assets/games/piano-magic-notes-7/screenshot-3.jpg
     alt: Several visual themes and characters shown side by side
+  - image: ../../assets/games/piano-magic-notes-7/screenshot-4.jpg
+    alt: Two phones playing different songs, each with a perfect-hit counter
 playUrl:
   - https://apps.apple.com/us/app/piano-magic-notes-7-music-game/id6761090714
   - https://play.google.com/store/apps/details?id=block.cat.surf.tiles.song

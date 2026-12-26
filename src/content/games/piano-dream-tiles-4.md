@@ -18,6 +18,8 @@ screenshots:
     alt: The chapter menu with songs grouped into chapters
   - image: ../../assets/games/piano-dream-tiles-4/screenshot-4.jpg
     alt: Two hands opening a pack of collectible stickers
+  - image: ../../assets/games/piano-dream-tiles-4/screenshot-5.jpg
+    alt: Cover art of several songs, shown as records
 trailer: https://apps.apple.com/us/app/piano-dream-tiles-4-magic-beat/id1508864310
 playUrl:
   - https://apps.apple.com/us/app/piano-dream-tiles-4-magic-beat/id1508864310

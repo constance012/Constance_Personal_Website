@@ -1,3 +1,24 @@
+/* Shown until Lexend has loaded. Its letters are stretched to Lexend's width, so the text does not move. */
+@font-face {
+  font-family: 'Lexend stand-in';
+  font-weight: 100 500;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 109.5%;
+  ascent-override: 91.3%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lexend stand-in';
+  font-weight: 501 900;
+  src: local('Arial Bold'), local('Roboto Bold');
+  size-adjust: 108.3%;
+  ascent-override: 92.3%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}
+
 /* Styles shared by every page. Change a color or size here and it changes everywhere. */
 :root {
   color-scheme: dark;
@@ -9,7 +30,7 @@
   --color-accent: #a83848;
   --color-link: #e87888;
 
-  --font-body: 'Lexend Variable', system-ui, sans-serif;
+  --font-body: 'Lexend Variable', 'Lexend stand-in', system-ui, sans-serif;
   --font-console: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --page-width: 80rem;
@@ -94,6 +115,16 @@ a:hover {
 img {
   display: block;
   max-width: 100%;
+}
+
+/* Read aloud by screen readers, but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Corners cut in square steps, like low-resolution pixel art. */

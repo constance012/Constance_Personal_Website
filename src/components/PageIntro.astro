@@ -1,23 +1,86 @@
 ---
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   heading: string;
+  /** A 16x16 pixel art icon, shown to the left of the heading. */
+  icon?: ImageMetadata;
 }
 
-const { heading } = Astro.props;
+const { heading, icon } = Astro.props;
+const hasPicture = Astro.slots.has('picture');
 ---
 
-<div>
-  <h1>{heading}</h1>
+<div class:list={['intro', { 'with-picture': hasPicture }]}>
+  <slot name="picture" />
+  <div class="heading">
+    {icon && <img class="icon" src={icon.src} alt="" width={64} height={64} />}
+    <h1>{heading}</h1>
+  </div>
   <p><slot /></p>
 </div>
 
 <style>
-  div {
+  .intro {
     margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  /* Four times the drawn size, and three times on a phone, so every pixel stays sharp. */
+  .icon {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
   }
 
   p {
     margin-top: 0.75rem;
     font-size: 1.125rem;
+  }
+
+  /* The picture is on the left, with the heading and the text beside it. */
+  .with-picture {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .with-picture > :global(img) {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .with-picture .heading {
+    align-self: end;
+  }
+
+  /* On a phone the icon is smaller. The text needs the full width, so only the heading stays beside the picture. */
+  @media (max-width: 40rem) {
+    .icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .heading:has(.icon) {
+      column-gap: 1rem;
+    }
+
+    .with-picture > :global(img) {
+      grid-row: 1;
+    }
+
+    .with-picture .heading {
+      align-self: center;
+    }
+
+    .with-picture p {
+      grid-column: 1 / -1;
+    }
   }
 </style>

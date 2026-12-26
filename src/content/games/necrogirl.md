@@ -18,6 +18,8 @@ screenshots:
     alt: A crowded battle on a dirt path
   - image: ../../assets/games/necrogirl/screenshot-4.png
     alt: Asari exploring near a pond, with coins and potions on the ground
+  - image: ../../assets/games/necrogirl/screenshot-5.png
+    alt: Asari and a unit at the end of a dirt path, beside the sea
 playUrl: https://constance012.itch.io/necrogirl
 jamUrl: https://ldjam.com/events/ludum-dare/55/necrogirl
 codeUrl: https://github.com/constance012/LD55_Necrogirl

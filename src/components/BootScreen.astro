@@ -1,5 +1,6 @@
 ---
-// A 2-second, game-style loading screen. It plays once per visit, and any click or key skips it.
+// A 2-second, game-style loading screen that then fades into the home page. The full bar stays for a
+// moment before the fade. It plays once per visit, and any click or key goes straight to the fade.
 // It also plays when a device asks for less motion, because only a thin bar and text lines change.
 const log = [
   { text: '[Log] Initializing engine' },
@@ -21,13 +22,15 @@ const log = [
     }
     root.classList.add('booting');
     const finish = () => {
-      root.classList.remove('booting');
+      root.classList.replace('booting', 'booted');
+      setTimeout(() => root.classList.remove('booted'), 400);
+      clearTimeout(timer);
       removeEventListener('click', finish);
       removeEventListener('keydown', finish);
     };
     addEventListener('click', finish);
     addEventListener('keydown', finish);
-    setTimeout(finish, 2000);
+    const timer = setTimeout(finish, 2000);
   })();
 </script>
 
@@ -55,7 +58,8 @@ const log = [
     overflow: hidden;
   }
 
-  :global(.booting) .boot {
+  :global(.booting) .boot,
+  :global(.booted) .boot {
     position: fixed;
     inset: 0;
     z-index: 2;
@@ -63,6 +67,11 @@ const log = [
     place-items: center;
     padding: var(--page-padding);
     background: var(--color-background);
+  }
+
+  :global(.booted) .boot {
+    pointer-events: none;
+    animation: fade 0.4s ease-out both;
   }
 
   .console {
@@ -80,7 +89,7 @@ const log = [
     height: 100%;
     background: var(--color-link);
     transform-origin: left;
-    animation: fill 1.85s steps(24, end) both;
+    animation: fill 1.6s steps(24, end) both;
   }
 
   ol {
@@ -91,7 +100,7 @@ const log = [
   }
 
   li {
-    animation: appear 1ms calc(var(--index) * 0.38s + 0.1s) both;
+    animation: appear 1ms calc(var(--index) * 0.36s + 0.1s) both;
   }
 
   .warning {
@@ -101,6 +110,12 @@ const log = [
   @keyframes fill {
     from {
       transform: scaleX(0);
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
     }
   }
 

@@ -18,6 +18,10 @@ screenshots:
     alt: The archaeologist crossing a cave lined with spikes
   - image: ../../assets/games/into-the-abyss/screenshot-4.png
     alt: The archaeologist mid-jump above a cave floor with a treasure chest
+  - image: ../../assets/games/into-the-abyss/screenshot-5.png
+    alt: The archaeologist in a dug-out cave, 1427 feet down
+  - image: ../../assets/games/into-the-abyss/screenshot-6.png
+    alt: The archaeologist beside a treasure chest, above a wide cave with spikes
 playUrl: https://constance012.itch.io/into-the-abyss
 jamUrl: https://ldjam.com/events/ludum-dare/57/into-the-abyss-2
 codeUrl: https://github.com/constance012/LD57_Into_The_Abyss

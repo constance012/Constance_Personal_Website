@@ -13,7 +13,11 @@ const { Content } = story ? await render(story) : {};
 const [cover, ...others] = data.photos;
 ---
 
-<BaseLayout title={name} description={summary}>
+<BaseLayout
+  title={name}
+  description={summary}
+  preview={{ image: cover, alt: `Photo of the ${name}` }}
+>
   <DetailPage
     heading={name}
     summary={summary}
@@ -30,7 +34,6 @@ const [cover, ...others] = data.photos;
       ['Box', data.box],
     ]}
     galleryHeading="More photos"
-    scrollGallery
     gallery={others.map((image, index) => ({ image, alt: `Photo ${index + 2} of the ${name}` }))}
   >
     {Content ? <Content /> : <p>The story of this card is still being written.</p>}

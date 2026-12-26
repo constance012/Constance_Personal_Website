@@ -1,12 +1,232 @@
 ---
+import { Image } from 'astro:assets';
+import bedroom from '../assets/about/bedroom.gif';
+import detective from '../assets/about/detective.png';
+import experienceIcon from '../assets/about/experience.png';
+import hobbiesIcon from '../assets/about/hobbies.png';
+import laura from '../assets/about/laura.gif';
+import portrait from '../assets/about/portrait.jpg';
+import skillsIcon from '../assets/about/skills.png';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About me" description="About Constance Anderson (Lam Van Quoc), a game developer from Vietnam.">
+<BaseLayout
+  title="About me"
+  description="Constance Anderson (Lam Van Quoc) is a Unity developer at Uplive, a game jam regular and a pixel art hobbyist from Vietnam."
+>
+  <img
+    class="banner"
+    src={bedroom.src}
+    alt="Pixel art of a bedroom on a rainy night, with a bed under the window, a desk and a wardrobe"
+    width={bedroom.width}
+    height={bedroom.height}
+  />
+
   <PageIntro heading="About me">
-    I'm Constance Anderson, or Lam Van Quoc in Vietnam: a self-taught game developer, amateur pixel
-    artist and GPU collector.
+    <Fragment slot="picture">
+      <Image
+        class="portrait pixel-corners"
+        src={portrait}
+        alt="Portrait of Constance Anderson"
+        width={320}
+        loading="eager"
+      />
+    </Fragment>
+    I'm Constance Anderson, or Lam Van Quoc in Vietnam: a 24-ish <strong>game developer</strong>,
+    pixel art hobbyist and GPU collector.
   </PageIntro>
-  <p>My full bio, skills and work history will be here soon.</p>
+
+  <div class="part">
+    <div class="text">
+      <p>
+        I started teaching myself Unity in 2022, while studying software engineering. Since January
+        2025 I have been a <strong>full-time Unity developer</strong> at <a href="https://uplive.zone/"
+          >Uplive</a
+        >, and I am grateful to have found my dream job.
+      </p>
+      <p>
+        What I like most is <strong>game jams</strong>. Making a game from scratch in a few days pushes my skills to
+        the limit, and it is how I practice pixel art and game design. I often join with friends,
+        under names we picked together: <em>Hiyuka Studios</em> and, most recently, <em>Aforge Studios</em>. Our
+        latest entry is <a href="/games/signomaly/">Signomaly</a>, made for Ludum Dare 59.
+      </p>
+      <p>
+        Next, I plan to return to <a href="https://github.com/constance012/Astral_Urgency">Astral
+        Urgency</a>, my game about exploring open space in a small ship.
+      </p>
+    </div>
+    {/* Half size, so her pixels are as large as the detective's. */}
+    <img
+      class="character"
+      src={laura.src}
+      alt="Pixel art of a girl with a long blond ponytail that sways in the wind"
+      width={laura.width / 2}
+      height={laura.height / 2}
+    />
+  </div>
+
+  <section>
+    <h2><img src={experienceIcon.src} alt="" width={48} height={48} />Experience and education</h2>
+    <div class="part">
+      <div class="text jobs">
+        <div>
+          <h3>Unity developer at Uplive</h3>
+          <p class="dates">January 2025 to now</p>
+          <p>
+            I work in a team of about 15 and have contributed to <strong>at least four rhythm
+            games</strong> for iOS and Android, such as <a href="/games/piano-dream-tiles-4/">Piano Dream Tiles 4</a> and{' '}
+            <a href="/games/piano-magic-notes-7/">Piano Magic Notes 7</a>. I build <strong>new features</strong>,
+            manage <strong>remotely loaded assets</strong>, and improve <strong>performance and app
+            size</strong>, together with designers, product owners and audio teams.
+          </p>
+        </div>
+        <div>
+          <h3>Self-employed Unity developer</h3>
+          <p class="dates">July 2022 to now</p>
+          <p>
+            I make <a href="/games/">my own games</a>, some alone and some with friends. On the solo
+            ones I handle the <strong>code, art, audio and design</strong>.
+          </p>
+        </div>
+        <div>
+          <h3>Saigon University</h3>
+          <p>I studied there with a major in <strong>Computer Software Engineering</strong>.</p>
+        </div>
+      </div>
+      <img
+        class="character"
+        src={detective.src}
+        alt="Pixel art of a detective in a brown coat and hat"
+        width={detective.width}
+        height={detective.height}
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <section>
+    <h2><img src={skillsIcon.src} alt="" width={48} height={48} />Skills</h2>
+    <dl>
+      <div>
+        <dt>Main skills</dt>
+        <dd>Unity and C#</dd>
+      </div>
+      <div>
+        <dt>General knowledge</dt>
+        <dd>Python and Java</dd>
+      </div>
+      <div>
+        <dt>Basics</dt>
+        <dd>Cocos Creator, .NET and MySQL</dd>
+      </div>
+      <div>
+        <dt>Art tools</dt>
+        <dd>Aseprite</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2><img src={hobbiesIcon.src} alt="" width={48} height={48} />Outside of work</h2>
+    <div class="part">
+      <div class="text">
+        <p>
+          I draw pixel art, collect <a href="/gpus/">graphics cards</a>, and love cars, aviation, and
+          American and British music. If you do too, <a href="/contact/">say hello</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  strong {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  em {
+    color: var(--color-heading);
+  }
+
+  img {
+    image-rendering: pixelated;
+  }
+
+  .portrait {
+    width: clamp(7rem, 14vw, 10rem);
+    height: auto;
+    image-rendering: auto;
+  }
+
+  .banner {
+    width: 100%;
+    height: auto;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+
+  .part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: center;
+    gap: 2rem 3rem;
+  }
+
+  .text {
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* The text fills the space up to the character beside it. */
+  .text p {
+    max-width: none;
+  }
+
+  .jobs {
+    gap: 2rem;
+  }
+
+  .character {
+    justify-self: center;
+  }
+
+  section {
+    margin-top: 3.5rem;
+  }
+
+  /* The icons are 16x16, shown three times as large. */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dates {
+    margin-block: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 56rem) {
+    .part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
